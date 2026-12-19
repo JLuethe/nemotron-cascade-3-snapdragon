@@ -4,9 +4,20 @@ Run [NVIDIA Nemotron Labs Cascade 3 30B A3B](https://huggingface.co/nvidia/Nemot
 
 The model activates about 3 billion parameters per token, but the full checkpoint still occupies 63.16 GB. Q4_K_M reduces the memory needed to keep the experts available during inference. This project targets the Oryon CPU using llama.cpp. The [experiment plan](PLAN.md) covers CPU tuning followed by Adreno Vulkan and Hexagon HTP trials.
 
-## Status
+## Download the Q4_K_M model
 
-The native CPU tools build on the A16. The tokenizer and chat template export passed metadata checks with the pinned converter. Full inference results are pending. The repository contains scripts and documentation only.
+[![Download Q4_K_M GGUF](https://img.shields.io/badge/Download_Q4__K__M_GGUF-22.83_GiB-176b49)](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_K_M.gguf?download=true) · [Hugging Face model card](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF) · [SHA-256](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/SHA256SUMS) · [License](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/LICENSE) · [Origin notices](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/NOTICE)
+
+This community quantization is ready to use with a compatible llama.cpp build. To download the model and its accompanying files from the project root with the Hugging Face CLI, run
+
+```bash
+hf download Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF --local-dir models
+(cd models && sha256sum -c SHA256SUMS)
+```
+
+Run `scripts/setup.sh` if you need the local CPU build. With the prebuilt GGUF you can skip conversion and go straight to [Run](#run).
+
+The [CPU benchmarks](RESULTS.md) cover prompt processing and generation on the Zenbook A16. Chat and a basic Python generation check passed. Short mock tool tests passed at 8K and 32K context capacity with thinking enabled. With thinking disabled, automatic tool selection returned prose. See [the settings matrix](RESULTS.md#tool-calling).
 
 ## Build and convert
 
