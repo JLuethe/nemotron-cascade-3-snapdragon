@@ -11,8 +11,8 @@ The model activates about 3 billion parameters per token, but the full checkpoin
 This community quantization is ready to use with a compatible llama.cpp build. To download the model and its accompanying files from the project root with the Hugging Face CLI, run
 
 ```bash
-hf download Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF --local-dir models
-(cd models && sha256sum -c SHA256SUMS)
+hf download Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF cascade-3-Q4_K_M.gguf SHA256SUMS LICENSE NOTICE --local-dir models
+(cd models && sha256sum --ignore-missing -c SHA256SUMS)
 ```
 
 Run `scripts/setup.sh` if you need the local CPU build. With the prebuilt GGUF you can skip conversion and go straight to [Run](#run).
