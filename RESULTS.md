@@ -17,5 +17,20 @@
 | Candidate repeat | 12 | 512 | True | 105.10 | 42.85 | 4806 | 30.52 |
 
 - CPU recommendation for 512 prompt and 128 output tokens — cores 6–17, 12 threads, microbatch 512, repack True. Keep baseline unless the repeat improves by 3%.
-- vulkan 1 layers did not pass (RuntimeError).
-- htp 1 layers did not pass (RuntimeError).
+
+## Accelerator retries
+
+The first Vulkan discovery command used a Qwen-specific launcher, and the initial HTP log lacked layer placement data. The retries used the native Vulkan executable and verbose placement logs. All eight configurations loaded the requested layer count and passed a short arithmetic check before timing.
+
+| Backend | Offloaded layers | Prompt tok/s | Decode tok/s | First token ms |
+|---|---:|---:|---:|---:|
+| Adreno Vulkan | 1 | 122.98 | 22.31 | 4108 |
+| Adreno Vulkan | 4 | 120.68 | 24.15 | 4186 |
+| Adreno Vulkan | 8 | 127.62 | 19.58 | 3958 |
+| Adreno Vulkan | 16 | 125.50 | 18.83 | 4025 |
+| Adreno Vulkan | 24 | 131.49 | 16.60 | 3843 |
+| Hexagon HTP | 1 | 128.66 | 20.43 | 3943 |
+| Hexagon HTP | 2 | 131.16 | 19.79 | 3851 |
+| Hexagon HTP | 4 | 136.00 | 20.73 | 3714 |
+
+The 12-thread CPU configuration generated tokens fastest. Four HTP layers gave the highest prompt throughput in this sweep. Accelerator builds differ from the native CPU build, so these are end-to-end configuration comparisons. Process RSS excludes some device allocations and is omitted for these trials.
