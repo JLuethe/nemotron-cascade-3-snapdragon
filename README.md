@@ -4,7 +4,13 @@ Run [NVIDIA Nemotron Labs Cascade 3 30B A3B](https://huggingface.co/nvidia/Nemot
 
 The model activates about 3 billion parameters per token, but the full checkpoint still occupies 63.16 GB. Q4_K_M reduces the memory needed to keep the experts available during inference. This project targets the Oryon CPU using llama.cpp. The [experiment plan](PLAN.md) covers CPU tuning followed by Adreno Vulkan and Hexagon HTP trials.
 
-## Download the Q4_K_M model
+## Download the GGUFs
+
+[Experimental mixed GGUF · 17.60 GiB](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_0-experts-Q8_0.gguf?download=true) · [BF16 quality comparisons](QUALITY.md)
+
+The mixed file keeps routed experts at Q4_0 and other quantized weights at Q8_0. It tracked BF16 more closely on both samples. Use `cascade-3-Q4_0-experts-Q8_0.gguf` in the download command below and run `MODEL=models/cascade-3-Q4_0-experts-Q8_0.gguf scripts/serve.sh` to try it.
+
+### Original Q4_K_M
 
 [![Download Q4_K_M GGUF](https://img.shields.io/badge/Download_Q4__K__M_GGUF-22.83_GiB-176b49)](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_K_M.gguf?download=true) · [Hugging Face model card](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF) · [SHA-256](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/SHA256SUMS) · [License](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/LICENSE) · [Origin notices](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/NOTICE)
 

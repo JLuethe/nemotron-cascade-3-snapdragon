@@ -7,7 +7,11 @@ import subprocess as sp
 import time
 import urllib.request
 
-port = 18097
+import socket
+
+with socket.socket() as sock:
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
 url = f"http://127.0.0.1:{port}"
 with (out / "prefix.log").open("w") as log:
     p = sp.Popen(
@@ -17,7 +21,7 @@ with (out / "prefix.log").open("w") as log:
         stderr=log,
     )
 try:
-    for _ in range(120):
+    for _ in range(360):
         if p.poll() is not None:
             raise RuntimeError("load failed")
         try:
@@ -25,6 +29,8 @@ try:
                 break
         except OSError:
             time.sleep(1)
+    else:
+        raise TimeoutError("Server not ready")
     rows = []
     for cache in (False, True):
         for i in range(3):
@@ -57,4 +63,8 @@ try:
     (out / "prefix.json").write_text(json.dumps(rows, indent=2))
 finally:
     p.terminate()
-    p.wait(timeout=30)
+    try:
+        p.wait(timeout=30)
+    except sp.TimeoutExpired:
+        p.kill()
+        p.wait()

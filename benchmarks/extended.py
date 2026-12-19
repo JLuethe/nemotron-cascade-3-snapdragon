@@ -187,7 +187,7 @@ def run(
     with log.open("w") as f:
         proc = sp.Popen(cmd, env=env, stdout=f, stderr=sp.STDOUT)
     try:
-        for _ in range(180):
+        for _ in range(420):
             if proc.poll() is not None:
                 raise RuntimeError("Server exited")
             try:
