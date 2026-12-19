@@ -1,4 +1,17 @@
-# Cascade 3 Q4_K_M on Snapdragon X2 Elite
+# Cascade 3 on Snapdragon X2 Elite
+
+## December 19 revision · release criteria
+
+This section supersedes the original schedule and cleanup rules below. The Q4_K_M release is unchanged. Mixed publication is paused. Keep BF16 until the quality comparisons have finished and been reviewed.
+
+1. Save BF16 reference logits on the pinned Python sample with llama-perplexity. Compare all three GGUFs using the same tokens, KL divergence, perplexity and top-token agreement. Use a clearly labeled Q8_0 fallback only if BF16 proves infeasible. Run full numerical tensor checks. Publish the mixed variant only as experimental after these results are available.
+2. Fix download recovery, server lifecycle, port selection, thinking and truncation scoring, tool matrix and draft token comparison. Include llama-perplexity in setup.
+3. Check Qwen service state, log CPU frequencies and thermal zones and run at least five interleaved observations per setting with ranges. Treat identical repeats as noise controls. Recheck 256 versus 512 microbatches.
+4. Compare each prebuilt accelerator against its own CPU control and isolate operation offload. Build Vulkan at the pinned commit and try CPU-resident experts. Record device placement. Local accelerator dependencies are optional.
+5. Run custom kernel, prompt reuse and selective placement experiments separately. Keep exploratory findings distinct from replicated measurements.
+6. Document limitations, low-memory operation and code licensing. Publish results and verify any new download before cleanup.
+
+## Original schedule and completed work
 
 ## Overnight target · December 18–19, 2026 · Pacific time
 

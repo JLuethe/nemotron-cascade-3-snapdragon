@@ -13,4 +13,4 @@ fi
 uv venv --allow-existing --python 3.12
 uv pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
 cmake -S llama.cpp -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_BUILD_TESTS=OFF
-cmake --build build --target llama-quantize llama-server llama-bench -j12
+cmake --build build --target llama-quantize llama-server llama-bench llama-perplexity -j12
