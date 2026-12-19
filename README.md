@@ -55,3 +55,5 @@ See [the plan](PLAN.md) for storage estimates and comparison steps. Review [NVID
 ## Extended experiments
 
 After conversion and smoke tests, run `python3 benchmarks/extended.py` from the project root. It uses the local Qwen4 model and accelerator packages when available. Set QWEN_MODEL and ACCEL_ROOT to override the sibling project paths. Results go to results/summary.md. The benchmark does not change the default inference service. The local overnight scheduler handles cleanup and publication separately.
+
+See the [CPU optimization plan and measurements](SPEED.md) for draft decoding, scheduling and quantization experiments.
