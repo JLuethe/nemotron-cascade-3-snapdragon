@@ -67,9 +67,11 @@ def run(name, n=12, ub=512, pack=True, model=cascade, backend="cpu", layers=0):
         base = accel/("linux-arm64-snapdragon" if htp else "ubuntu-vulkan-arm64")/"llama-b12973"
         lib = base/"lib" if htp else base
         exe = base/("bin/llama-server" if htp else "llama-server")
+        if not htp and (base/"llama-server.release").is_file():
+            exe = base/"llama-server.release"
         env["LD_LIBRARY_PATH"] = str(lib) + ":" + str(accel/"fastrpc-src/src/.libs")
         if htp:
-            env["ADSP_LIBRARY_PATH"] = str(lib)
+            env["ADSP_LIBRARY_PATH"] = str(lib) + ";" + str(accel/"asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP")
         device = "HTP0" if htp else "Vulkan0"
         probe = sp.run([exe, "--list-devices"], env=env, stdout=sp.PIPE, stderr=sp.STDOUT, text=True, timeout=45)
         (out/f"{backend}-devices.log").write_text(probe.stdout)
@@ -81,7 +83,7 @@ def run(name, n=12, ub=512, pack=True, model=cascade, backend="cpu", layers=0):
     url = f"http://127.0.0.1:{port}"
     cmd = ["taskset", "-c", f"{18-n}-17", exe, "-m", model, "-t", str(n), "-tb", str(n),
            "-ub", str(ub), "-c", "8192", "-np", "1", "--host", "127.0.0.1", "--port", str(port),
-           "--device", device, "-ngl", str(layers), "--fit", "off", "--jinja"]
+           "--device", device, "-ngl", str(layers), "--fit", "off", "--jinja", "-lv", "4"]
     if not pack:
         cmd.append("--no-repack")
     with log.open("w") as f:
