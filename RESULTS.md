@@ -1,5 +1,9 @@
 # Snapdragon X2 Elite measurements
 
+## Model files
+
+[Conversion notes](README.md#why-the-first-gguf-was-larger-than-expected) explain why the first preset averaged 6.21 bits per weight. The 17.60 GiB mixed file saved 5.23 GiB on disk compared with Q4_K_M. In the Snapdragon CPU build trials, median peak resident memory was **31.51 GiB for mixed and 30.49 GiB for Q4_K_M**. File size alone is a poor guide to memory use with repacking enabled.
+
 ## December 19 follow-up
 
 **The experimental mixed model processed prompts fastest on the Snapdragon release binary running CPU-only.** In six paired rounds against Q4_K_M on that same binary, estimated time for 512 input and 128 output tokens fell by 36% (ratio 0.640, paired bootstrap interval 0.635–0.645). Prompt throughput increased from 126.80 to 340.83 tokens/s. Generation decreased from 46.49 to 44.72 tokens/s. These are synthetic, warmed-up measurements. They do not predict all coding workloads.

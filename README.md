@@ -1,31 +1,41 @@
 # Nemotron Cascade 3 on Snapdragon X2 Elite
 
-Run [NVIDIA Nemotron Labs Cascade 3 30B A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) locally on an ASUS Zenbook A16 with 48 GB of shared memory and ARM64 Linux.
+We wanted to run [NVIDIA Nemotron Labs Cascade 3 30B A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) on an ASUS Zenbook A16 with 48 GB of shared memory and ARM64 Linux. Our first 4-bit preset produced a larger file than we expected. Looking at the tensor shapes led us to try different formats for routed experts and shared weights.
 
-The model activates about 3 billion parameters per token, but the full checkpoint still occupies 63.16 GB. Q4_K_M reduces the memory needed to keep the experts available during inference. This project targets the Oryon CPU using llama.cpp. The [experiment plan](PLAN.md) covers CPU tuning followed by Adreno Vulkan and Hexagon HTP trials.
+[Illustrated walkthrough](docs/notes/README.md) · [Why the first file was larger](#why-the-first-gguf-was-larger-than-expected) · [BF16 comparisons](QUALITY.md) · [Laptop results](RESULTS.md) · [Reproduction checklist](PLAN.md)
 
-See [the December 19 results](RESULTS.md) for the shuffled trials, tool-call limitations and CPU-only Snapdragon release comparison.
+[![Cascade 3 on Snapdragon. Six of 128 experts per layer, a 256-weight block mismatch and a mixed GGUF averaging 4.79 bits per weight.](docs/notes/01-overview.png)](docs/notes/README.md)
 
 ## Download the GGUFs
 
-[Experimental mixed GGUF · 17.60 GiB](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_0-experts-Q8_0.gguf?download=true) · [BF16 quality comparisons](QUALITY.md)
+| Community conversion | File size | Direct download |
+|---|---:|---|
+| Mixed precision (experimental) | 17.60 GiB | [cascade-3-Q4_0-experts-Q8_0.gguf](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_0-experts-Q8_0.gguf?download=true) |
+| Q4_K_M (original baseline) | 22.83 GiB | [cascade-3-Q4_K_M.gguf](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_K_M.gguf?download=true) |
 
-The mixed file keeps routed experts at Q4_0 and other quantized weights at Q8_0. It tracked BF16 more closely on both samples. Use `cascade-3-Q4_0-experts-Q8_0.gguf` in the download command below and run `MODEL=models/cascade-3-Q4_0-experts-Q8_0.gguf scripts/serve.sh` to try it.
+[Model card](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF) · [SHA-256 checksums](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/SHA256SUMS) · [Model license](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/LICENSE) · [Notices](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/NOTICE)
 
-### Original Q4_K_M
+## Quick start
 
-[![Download Q4_K_M GGUF](https://img.shields.io/badge/Download_Q4__K__M_GGUF-22.83_GiB-176b49)](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_K_M.gguf?download=true) · [Hugging Face model card](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF) · [SHA-256](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/SHA256SUMS) · [License](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/LICENSE) · [Origin notices](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/NOTICE)
-
-This community quantization is ready to use with a compatible llama.cpp build. To download the model and its accompanying files from the project root with the Hugging Face CLI, run
+These commands target the A16's CPU IDs 6–17. Use Git, Bash, Python 3, uv, CMake, Make, a C++ compiler, curl, util-linux and the Hugging Face CLI (`hf`). For a different CPU, adjust the affinity in [the launcher](scripts/serve.sh) and benchmark scripts.
 
 ```bash
-hf download Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF cascade-3-Q4_K_M.gguf SHA256SUMS LICENSE NOTICE --local-dir models
-(cd models && sha256sum --ignore-missing -c SHA256SUMS)
+git clone https://github.com/JLuethe/nemotron-cascade-3-snapdragon.git
+cd nemotron-cascade-3-snapdragon
+scripts/setup.sh
 ```
 
-Run `scripts/setup.sh` if you need the local CPU build. With the prebuilt GGUF you can skip conversion and go straight to [Run](#run).
+Choose one file. For the baseline set `file=cascade-3-Q4_K_M.gguf` instead. The following commands download only the selected GGUF and its supporting files.
 
-The [CPU benchmarks](RESULTS.md) cover prompt processing and generation on the Zenbook A16. Chat and a basic Python generation check passed. Short mock tool tests passed at 8K and 32K context capacity with thinking enabled. With thinking disabled, automatic tool selection returned prose. See [the settings matrix](RESULTS.md#tool-calling).
+```bash
+file=cascade-3-Q4_0-experts-Q8_0.gguf
+hf download Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF "$file" SHA256SUMS LICENSE NOTICE --local-dir models &&
+(cd models && awk -v f="$file" '$2 == f' SHA256SUMS | sha256sum -c -) &&
+export MODEL="models/$file" &&
+scripts/serve.sh
+```
+
+Open http://127.0.0.1:8093 in a browser. The [server](#run) uses an 8K context by default. The native mixed model reached 34.76 GiB peak resident memory in a short 8K check. Leave thinking enabled for automatic tool selection. See [tool checks](RESULTS.md#tool-calling) and [memory settings](#lower-memory-use).
 
 ## Why the first GGUF was larger than expected
 
@@ -52,11 +62,13 @@ We started again from the BF16 GGUF. Q4_0 and Q8_0 use 32-weight blocks, so both
 | Q8_0 | 118 | Attention and Mamba projections, shared expert projections, token embeddings and output weights |
 | FP32 | 237 | Router weights, normalization weights, biases and other small tensors |
 
+[See the block diagram and actual fallback examples](docs/notes/README.md#3-reading-the-conversion-log).
+
 The mixed file is 5.23 GiB smaller than Q4_K_M. It also matched BF16's most likely next token more often on our Python and WikiText-2 samples. Those checks measure agreement with BF16. Coding ability needs separate tests.
 
 [Quality measurements](QUALITY.md) · [Mixed conversion script](benchmarks/speed-quant.sh) · [llama.cpp fallback logic](https://github.com/ggml-org/llama.cpp/blob/59b716523f1ba73be12a9f0f51eb4c072b7fa523/src/llama-quant.cpp#L470-L510)
 
-To inspect either file after setup, run this from the project root. It reads tensor metadata and calculates the average from the full file size.
+To inspect either file after setup, run this from the project root. Replace the path with the selected GGUF. It reads tensor metadata and calculates the average from the full file size.
 
 ```bash
 PYTHONPATH=llama.cpp/gguf-py .venv/bin/python - models/cascade-3-Q4_K_M.gguf <<'PYTHON'
@@ -75,16 +87,22 @@ PYTHON
 
 ## Build and convert
 
-Use a 64-bit Linux machine with Git, Bash, Python 3, uv, CMake, Make, a C++ compiler, curl and util-linux. Allow 155 GiB for this workflow plus free space for normal system use. The scripts target CPU IDs 6–17 on the A16. Adjust the affinity for other hardware.
+Skip this section if you downloaded a GGUF. To convert from NVIDIA weights, run the clone and setup steps above. The setup script pins llama.cpp at `59b7165`. Both routes start from BF16. Neither uses an importance matrix or retraining.
+
+| Goal | Command after setup | Local output in `models/` |
+|---|---|---|
+| Mixed only | `benchmarks/speed-quant.sh mixed` | `speed-mixed.gguf` |
+| Original baseline | `scripts/convert.sh` | `cascade-3-Q4_K_M.gguf` |
+| Mixed and plain Q4_0 | `benchmarks/speed-quant.sh` | `speed-mixed.gguf` and `speed-q40.gguf` |
+
+For a fresh run of all three formats, budget about 210 GiB of free space including room for validation. Run `scripts/convert.sh` **first**, then `benchmarks/speed-quant.sh`. The second script hard-links the existing BF16 file as `models/speed-bf16.gguf` so the two names share storage. If all requested outputs already exist, the script checks them and skips reference preparation. Keep the BF16 reference for the [validation steps](PLAN.md).
+
+The downloader checks the pinned NVIDIA shards. Conversions use temporary files and write SHA-256 sidecars. Local builds use different filenames from the mixed download. To run your own mixed conversion, use
 
 ```bash
-git clone https://github.com/JLuethe/nemotron-cascade-3-snapdragon.git
-cd nemotron-cascade-3-snapdragon
-scripts/setup.sh
-scripts/convert.sh
+export MODEL=models/speed-mixed.gguf
+scripts/serve.sh
 ```
-
-The download script checks each shard against NVIDIA's pinned metadata. Interrupted transfers can resume by rerunning the conversion command. The converter writes a BF16 intermediate before producing a Q4_K_M GGUF and SHA-256 checksum under models/. The original shards and intermediate remain on disk for recovery until you remove them after testing.
 
 ## Run
 
@@ -92,11 +110,13 @@ The download script checks each shard against NVIDIA's pinned metadata. Interrup
 scripts/serve.sh
 ```
 
-The OpenAI-compatible endpoint listens on http://127.0.0.1:8093/v1 with one slot and an 8192-token context. Override PORT or CONTEXT in the environment.
+The OpenAI-compatible endpoint listens on http://127.0.0.1:8093/v1 with one slot and an 8192-token context. Override `PORT` or `CONTEXT` in the environment. Both the launcher and smoke tests read `MODEL`. If it is unset they use `models/cascade-3-Q4_K_M.gguf`.
 
 ## Test
 
-Stop the interactive server before running the following command.
+For an offline check of file selection, reference reuse and checksum handling, run `tests/workflow.sh`. It uses stand-in tools in a temporary directory. For actual inference tests, use the command below.
+
+Stop the interactive server and run this in the same shell to keep the selected model.
 
 ```bash
 benchmarks/run.sh
@@ -104,21 +124,21 @@ benchmarks/run.sh
 
 This starts a temporary server at 8K and then 32K context capacity, checks short replies, Python syntax against an expected syntax tree and a mock tool call, then measures prompt processing and generation. The checks use short prompts and do not measure long-context accuracy. Inspect results/ for response JSON, server logs and llama-bench timings. No generated code is executed.
 
-See [the plan](PLAN.md) for storage estimates and comparison steps. Review [NVIDIA's license](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B#license) before redistributing model files.
+See the [reproduction checklist](PLAN.md) for comparison steps. Review [NVIDIA's license](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B#license) before redistributing model files.
 
 ## Extended experiments
 
-After conversion and smoke tests, run `python3 benchmarks/extended.py` from the project root. It uses the local Qwen4 model and accelerator packages when available. Set QWEN_MODEL and ACCEL_ROOT to override the sibling project paths. Results go to results/summary.md. The benchmark does not change the default inference service. The local overnight scheduler handles cleanup and publication separately.
+After conversion and smoke tests, run `python3 benchmarks/extended.py` from the project root. It uses the local Qwen4 model and accelerator packages when available. Set QWEN_MODEL and ACCEL_ROOT to override the sibling project paths. Results go to results/summary.md. The benchmark does not change the default inference service.
 
 See the [CPU optimization plan and measurements](SPEED.md) for draft decoding, scheduling and quantization experiments.
 
 ## Lower memory use
 
-Run `LOW_MEMORY=1 scripts/serve.sh` to disable weight repacking. In the initial A16 screen peak RSS fell from 30.52 to 23.30 GiB. Decode measured 43.38 versus 43.13 tokens/s. Prompt processing fell from 115.89 to 97.60 tokens/s. These are individual screening medians, not guaranteed savings.
+Run `LOW_MEMORY=1 scripts/serve.sh` to disable weight repacking. Across [five native Q4_K_M rounds](CPU.md), median peak RSS fell from 30.53 to 23.30 GiB. Generation went from 44.83 to 44.60 tokens/s and prompt processing from 106.02 to 97.08 tokens/s. Savings may differ for the mixed file.
 
 ## Replication and licensing
 
-Run `python3 benchmarks/paired.py cpu` for five interleaved rounds. Each trial logs frequencies and thermal sensors before and after the timed session in results/paired-*/records.jsonl. No other llama-server should be running. See [validation and experiment details](SPEED.md).
+Run `python3 benchmarks/repeat.py --require-idle` for five shuffled rounds of Q4_K_M CPU settings. Logs and summaries are under `results/repeat/`. No other llama-server should be running. See [validation and experiment details](SPEED.md).
 
 The prebuilt Vulkan, Hexagon and split execution experiments are **local-only**. They depend on external llama-b12973 binaries, ASUS firmware, a custom FastRPC build and, for split execution, a separate patched server under the sibling qwen4-cpu/accel-research directory. They are not bundled. To test the stock pinned Vulkan path with Vulkan headers, loader and glslc installed, run `benchmarks/vulkan-build.sh` then `python3 benchmarks/paired.py pinned`.
 

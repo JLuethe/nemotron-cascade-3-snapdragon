@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p results
+export MODEL="${MODEL:-models/cascade-3-Q4_K_M.gguf}"
 export PORT
 PORT=$(python3 -c 'import os,socket
 with socket.socket() as sock:
@@ -24,4 +25,4 @@ for ctx in 8192 32768; do
     wait "$pid" || true
     trap - EXIT
 done
-taskset -c 6-17 build/bin/llama-bench -m models/cascade-3-Q4_K_M.gguf -ngl 0 -t 12 -p 512 -n 128 -r 5 -o json > results/bench.json
+taskset -c 6-17 build/bin/llama-bench -m "$MODEL" -ngl 0 -t 12 -p 512 -n 128 -r 5 -o json > results/bench.json

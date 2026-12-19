@@ -1,10 +1,16 @@
-# Snapdragon Cascade 3 overnight plan · December 19
+# Snapdragon Cascade 3 release checklist · December 19
 
 ## Release decisions
 
 Completed December 19. Both [public model files](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/tree/main) passed size, checksum and anonymous range checks. The mixed file is experimental. [Quality](QUALITY.md) and [repeat results](RESULTS.md) document the tradeoffs and failed trials.
 
 Both 40-chunk BF16 reference files, their hashes, metadata and the six comparison rows passed verification. The temporary BF16 conversion and source shards were then removed. The machine retains both reference logits, three local quantizations and raw telemetry. Future comparisons can reuse the verified logits with the original settings. The release checklist below records the run order.
+
+## Reproducing the comparison
+
+Start with the [build instructions](README.md#build-and-convert). On a fresh checkout run `scripts/convert.sh` followed by `benchmarks/speed-quant.sh` without arguments. The full validation suite needs the baseline, plain Q4_0, mixed and BF16 files under their local build names. Budget about 210 GiB free for the full workflow, including about 5 GiB for saved reference logits and headroom for temporary files. The published GGUF downloads alone are enough for inference.
+
+The two BF16 paths can refer to the same inode. If reclaiming disk space after validation, check link counts with `ls -li models/*bf16.gguf`. Removing one hard link leaves the other in place.
 
 ## Execution order
 
