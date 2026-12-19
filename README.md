@@ -57,3 +57,15 @@ See [the plan](PLAN.md) for storage estimates and comparison steps. Review [NVID
 After conversion and smoke tests, run `python3 benchmarks/extended.py` from the project root. It uses the local Qwen4 model and accelerator packages when available. Set QWEN_MODEL and ACCEL_ROOT to override the sibling project paths. Results go to results/summary.md. The benchmark does not change the default inference service. The local overnight scheduler handles cleanup and publication separately.
 
 See the [CPU optimization plan and measurements](SPEED.md) for draft decoding, scheduling and quantization experiments.
+
+## Lower memory use
+
+Run `LOW_MEMORY=1 scripts/serve.sh` to disable weight repacking. In the initial A16 screen peak RSS fell from 30.52 to 23.30 GiB. Decode measured 43.38 versus 43.13 tokens/s. Prompt processing fell from 115.89 to 97.60 tokens/s. These are individual screening medians, not guaranteed savings.
+
+## Replication and licensing
+
+Run `python3 benchmarks/paired.py cpu` for five interleaved rounds. Each trial logs frequencies and thermal sensors before and after the timed session in results/paired-*/records.jsonl. No other llama-server should be running. See [validation and experiment details](SPEED.md).
+
+The prebuilt Vulkan, Hexagon and split execution experiments are **local-only**. They depend on external llama-b12973 binaries, ASUS firmware, a custom FastRPC build and, for split execution, a separate patched server under the sibling qwen4-cpu/accel-research directory. They are not bundled. To test the stock pinned Vulkan path with Vulkan headers, loader and glslc installed, run `benchmarks/vulkan-build.sh` then `python3 benchmarks/paired.py pinned`.
+
+Original repository scripts and code use the [MIT license](LICENSE). NVIDIA model materials remain under OpenMDW-1.1. Third-party dependencies retain their own licenses.

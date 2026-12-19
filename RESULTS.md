@@ -14,9 +14,9 @@
 | CPU batch 256 | 12 | 256 | True | 104.60 | 43.22 | 4829 | 30.53 |
 | CPU batch 512 | 12 | 512 | False | 97.60 | 43.13 | 5175 | 23.30 |
 | Baseline repeat | 12 | 512 | True | 106.28 | 44.91 | 4753 | 30.50 |
-| Candidate repeat | 12 | 512 | True | 105.10 | 42.85 | 4806 | 30.52 |
+| Baseline repeat 2 | 12 | 512 | True | 105.10 | 42.85 | 4806 | 30.52 |
 
-- CPU recommendation for 512 prompt and 128 output tokens — cores 6–17, 12 threads, microbatch 512, repack True. Keep baseline unless the repeat improves by 3%.
+The baseline won the initial screening score. Both repeats used that same configuration. Prompt medians ranged from 105.10 to 115.89 tokens/s and generation from 42.85 to 44.91. A 3% selection threshold was too narrow for that variability. This screen cannot distinguish microbatches 256 and 512. The Qwen service was inactive at follow-up. No journal entries established its state throughout the original run.
 
 ## Accelerator retries
 
@@ -33,7 +33,7 @@ The first Vulkan discovery command used a Qwen-specific launcher, and the initia
 | Hexagon HTP | 2 | 131.16 | 19.79 | 3851 |
 | Hexagon HTP | 4 | 136.00 | 20.73 | 3714 |
 
-The 12-thread CPU configuration generated tokens fastest. Four HTP layers gave the highest prompt throughput in this sweep. Accelerator builds differ from the native CPU build, so these are end-to-end configuration comparisons. Process RSS excludes some device allocations and is omitted for these trials.
+No accelerator configuration in this initial sweep beat the native CPU on decode. Prompt differences may reflect noise, compiler settings or operation placement. These runs cannot isolate an accelerator effect. The release binaries report the same source revision but have different build flags. Process RSS excludes some device allocations and is omitted for these trials.
 
 ## Tool calling
 

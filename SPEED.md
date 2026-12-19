@@ -52,7 +52,7 @@ Generation tokens/s, median of three 128-token requests for each prompt. All run
 
 ### Validation commands
 
-Run before deleting temporary BF16 weights. The distribution test uses a fixed source file from this repository as a small diagnostic corpus. Q4_K_M is itself quantized, so these comparisons cannot establish fidelity to NVIDIA's original weights.
+Run before deleting temporary BF16 weights. The distribution test uses a fixed source file from this repository as a small diagnostic corpus. Use BF16 reference logits for all three candidates. Keep BF16 until the results have been verified.
 
 ```bash
 PYTHONPATH=llama.cpp/gguf-py .venv/bin/python benchmarks/validate.py
