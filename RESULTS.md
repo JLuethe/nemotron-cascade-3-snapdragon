@@ -34,3 +34,16 @@ The first Vulkan discovery command used a Qwen-specific launcher, and the initia
 | Hexagon HTP | 4 | 136.00 | 20.73 | 3714 |
 
 The 12-thread CPU configuration generated tokens fastest. Four HTP layers gave the highest prompt throughput in this sweep. Accelerator builds differ from the native CPU build, so these are end-to-end configuration comparisons. Process RSS excludes some device allocations and is omitted for these trials.
+
+## Tool calling
+
+Short requests to the local llama.cpp chat endpoint with temperature 0, a mock lookup function and the prompt “Call lookup for Seattle.” A pass requires a structured lookup call with the city set to Seattle. No external function was executed.
+
+| enable_thinking | tool_choice | 8K context | 32K context |
+|---|---|---|---|
+| false | auto | Prose only | Prose only |
+| false | required | Pass | Pass |
+| true | auto | Pass | Pass |
+| true | required | Pass | Pass |
+
+Use `chat_template_kwargs={"enable_thinking": true}` for automatic selection in this example. Both context allocations also passed the short chat and Python checks. This does not establish performance on long inputs or general tool reliability.

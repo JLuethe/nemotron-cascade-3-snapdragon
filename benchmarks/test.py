@@ -6,9 +6,9 @@ import urllib.request
 
 url = "http://127.0.0.1:" + os.getenv("PORT", "8093") + "/v1/chat/completions"
 
-def chat(prompt, **kwargs):
+def chat(prompt, *, thinking=False, **kwargs):
     payload = dict(model="cascade-3", messages=[dict(role="user", content=prompt)],
-                   max_tokens=256, temperature=0, chat_template_kwargs={"enable_thinking": False}, **kwargs)
+                   max_tokens=256, temperature=0, chat_template_kwargs={"enable_thinking": thinking}, **kwargs)
     req = urllib.request.Request(url, json.dumps(payload).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as response:
         data = json.load(response)
@@ -22,6 +22,9 @@ if ast.dump(ast.parse(code.strip())) != ast.dump(ast.parse("double = lambda x: x
     raise ValueError("Review generated code")
 tool = dict(type="function", function=dict(name="lookup", description="Look up a city",
             parameters=dict(type="object", properties={"city": {"type": "string"}}, required=["city"])))
-call = chat("Call lookup for Seattle.", tools=[tool])["tool_calls"][0]["function"]
+reply = chat("Call lookup for Seattle.", tools=[tool], thinking=True, tool_choice="auto")
+if not reply.get("tool_calls"):
+    raise ValueError("Expected a structured lookup call")
+call = reply["tool_calls"][0]["function"]
 if call["name"] != "lookup" or json.loads(call["arguments"]) != {"city": "Seattle"}:
     raise ValueError("Unexpected tool call")
