@@ -25,7 +25,7 @@ The initial sweeps and both conversions are complete. The Q4_0 test file is 16.7
 - Compare strict placement and drafting across the three models. Verify checksums and actual tensor types.
 - Test an isolated NEON implementation of the Q5_0 × Q8_0 dot product. Check 896 randomized results against the initialized native library before use. Retain the native implementation unless repeat tests justify a switch.
 - Measure prefix reuse on paired requests. Compare Adreno and Hexagon projection placement with a matching CPU control on the local experimental build. Test the HTP prompt to CPU generation handoff separately.
-- Publish the mixed version as a distinct experimental download after smoke checks. Keep the original download, record limitations and remove verified temporary conversion inputs.
+- Defer the mixed release until both BF16 quality comparisons are reviewed. Keep the original download and retain the reference until the [release checks](PLAN.md) pass.
 
 Run `python3 benchmarks/speed.py unique` and `python3 benchmarks/speed-quality.py base q40 mixed` after conversion for the additional coding tests. The optional custom placement experiment requires the A16-specific local handoff build and firmware. It is separate from stock llama.cpp.
 
@@ -68,3 +68,10 @@ cc -O3 -fPIC -shared -march=armv8.6-a+dotprod kernels/q5.c -o results/speed/q5.s
 python3 kernels/check.py
 python3 benchmarks/custom.py
 ```
+
+
+## Quality and repeat checks
+
+Follow [PLAN.md](PLAN.md) for the current run order and cleanup conditions. The three-chunk distribution.sh run is a pilot only. Use `python3 benchmarks/kld.py` before cleanup. Require both corpora and all six comparisons. If the reference is later removed, saved logits can be reused with the same configuration. Do not use a stale completion marker.
+
+Run `python3 benchmarks/repeat.py --require-idle` for shuffled CPU trials and add `--configs benchmarks/repeat-accel.example.json` for local accelerator controls. Rebuild a report with `--analyze results/repeat/<timestamp>/runs.jsonl`. Both new scripts take the same inference lock. Keep older standalone commands separate.

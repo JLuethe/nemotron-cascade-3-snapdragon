@@ -1,52 +1,20 @@
-# Cascade 3 on Snapdragon X2 Elite
+# Snapdragon Cascade 3 overnight plan · December 19
 
-## December 19 revision · release criteria
+## Release decisions
 
-This section supersedes the original schedule and cleanup rules below. The Q4_K_M release is unchanged. Mixed publication is paused. Keep BF16 until the quality comparisons have finished and been reviewed.
+Preserve the original Q4_K_M download and the local BF16 conversion. The mixed GGUF is staged locally. The smoke tests establish basic compatibility only. Do not publish the mixed candidate until the two-corpus quality comparison is complete, the results are reviewed and the limitations are documented. A timeout or an incomplete result must not trigger cleanup.
 
-1. Save BF16 reference logits on the pinned Python sample with llama-perplexity. Compare all three GGUFs using the same tokens, KL divergence, perplexity and top-token agreement. Use a clearly labeled Q8_0 fallback only if BF16 proves infeasible. Run full numerical tensor checks. Publish the mixed variant only as experimental after these results are available.
-2. Fix download recovery, server lifecycle, port selection, thinking and truncation scoring, tool matrix and draft token comparison. Include llama-perplexity in setup.
-3. Check Qwen service state, log CPU frequencies and thermal zones and run at least five interleaved observations per setting with ranges. Treat identical repeats as noise controls. Recheck 256 versus 512 microbatches.
-4. Compare each prebuilt accelerator against its own CPU control and isolate operation offload. Build Vulkan at the pinned commit and try CPU-resident experts. Record device placement. Local accelerator dependencies are optional.
-5. Run custom kernel, prompt reuse and selective placement experiments separately. Keep exploratory findings distinct from replicated measurements.
-6. Document limitations, low-memory operation and code licensing. Publish results and verify any new download before cleanup.
+## Execution order
 
-## Original schedule and completed work
+1. **Validate the reference pipeline.** Finish the real three-chunk pilot with llama.cpp 59b7165. Verify 401 tensor shapes and 43 metadata fields, numerical validity, reference size and actual output statistics. A successful process exit alone is insufficient.
+2. **Build the pinned Vulkan server.** Keep the stock CPU build and local b12973 accelerator packages for matched controls. The local packages and ASUS firmware are external dependencies.
+3. **Measure fidelity before cleanup.** Run `python3 benchmarks/kld.py` on pinned llama.cpp Python code and WikiText-2 test, 40 chunks each, 512 tokens per chunk, 255 scored positions each. Attempt a batch of 2048 with four sequences. Fall back to 512 if necessary. Prefer BF16, not the original quantization, as the reference. A different reference requires an explicit label and a separate result set.
+4. **Verify saved logits.** Require both corpora, expected header and exact size, a complete run and SHA-256 verification. Match the corpus, reference, runtime fingerprint, batch and chunk count on reuse. Only then write results/kld/base-complete.json. Compare all three GGUFs on both corpora. Require six valid rows, including PPL ratio, KL mean, 99th percentile, maximum, top-token agreement and RMS probability difference. Preserve raw results locally. If either corpus fails, retain BF16.
+5. **Repeat CPU trials.** Run `python3 benchmarks/repeat.py --require-idle` for five seeded shuffled rounds of 512, 256 and no-repack. Restart the server, check arithmetic, discard one warm-up, and take the median of three measurements. Record power, other inference processes, pinned core frequencies and thermal zones. Compare matching rounds with 10,000 paired bootstrap resamples of the log time ratio. Require five pairs and a full 95% interval beyond ±3% before labeling an effect. Treat small samples as exploratory.
+6. **Separate accelerator effects.** Run `python3 benchmarks/repeat.py --configs benchmarks/repeat-accel.example.json --require-idle`. Compare each binary against native CPU, then compare device-present zero layers against that binary's CPU result. Toggle operation offload at zero layers. Test all layers with routed experts on CPU. Do not infer actual device execution from discovery alone. Preserve placement logs.
+7. **Finish application checks.** Compare first differing generated tokens for six Python prompts. Separate length limits and reasoning parser errors from wrong answers. Repeat all four tool settings at both context sizes. Check the experimental Q5 kernel, selective projections, CPU handoff and prefix reuse separately. Record failures alongside positive results.
+8. **Publish and verify.** Update the model card and GitHub with aggregate results, reproducibility details and limitations. Verify public anonymous download, file size and hash for each published GGUF. Recheck the saved references and all six comparisons before deleting temporary source or BF16 files. No automatic cleanup from the pilot.
 
-## Overnight target · December 18–19, 2026 · Pacific time
+## Scheduling
 
-Complete phases 1, 2 and 3A before morning. Start the accelerator experiments in order once the CPU work has finished. The times below are estimates of effort, not fixed waits. Run one model at a time and leave the existing Qwen4 service configuration alone.
-
-| Order | Work | Estimated time | Deliverable |
-|---|---|---|---|
-| 1 | Convert and validate Cascade 3 | 45–90 min including transfer | Checked Q4_K_M GGUF, SHA-256 and chat checks |
-| 2 | Compare with Qwen4 and document | 15–30 min | Matched CPU measurements, storage cleanup when safe |
-| 3A | Tune Oryon CPU | 1–3 h | Repeated measurements and a recommended configuration |
-| 3B | Experiment with Adreno GPU | 3–8 h research budget | Vulkan partial offload measurements or a specific blocker |
-| 3C | Experiment with Hexagon NPU | 1–3 days research budget | HTP feasibility, supported offload measurements or a specific blocker |
-
-## 1. Conversion and validation
-
-Reserve 155 GiB for the [NVIDIA checkpoint](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), BF16 intermediate, final Q4_K_M and tools. Use the pinned revisions in scripts/setup.sh and scripts/download.py. Resume partial transfers and verify all 13 shard hashes. Check the GGUF metadata, file boundaries, vocabulary, template and quantization. Save a checksum and run an isolated loopback server. Test chat, a Python lambda and a mock tool at 8K and 32K context capacity. These short prompts do not test long-context accuracy.
-
-## 2. Comparison and cleanup
-
-Run Cascade 3 Q4_K_M and Qwen4 35B A3B UD-Q4_K_XL with the same CPU binary, 12 threads on cores 6–17, 8K context and identical synthetic prompts. Compare prompt and generation rates, first-token latency and peak resident memory. This compares local quantizations, not model quality or a speculative decoding setup. Keep Qwen4 as the default.
-
-After both smoke tests pass, verify the final checksum again following a fresh server load. Only then remove the 13 source shards and BF16 intermediate created by this run. Retain the GGUF, checksum, source metadata and logs. Preserve intermediates if validation fails.
-
-## 3A. Oryon CPU
-
-Sweep 6, 8, 10, 12 and 18 threads with explicit core affinity. Compare microbatch sizes and weight repacking. Repeat promising candidates against the baseline. Rank by estimated time for 512 prompt tokens and 128 generated tokens. Keep a local recommendation and publish aggregate measurements. Do not change the system-wide CPU governor or Qwen4 settings.
-
-## 3B. Adreno GPU
-
-After CPU tuning, probe Vulkan and verify device identity. Try partial layer offload in increasing steps. Check actual layer placement, arithmetic and performance against CPU. Stop increasing offload on errors. Keep the CPU path available. Explore larger splits only if results justify them.
-
-## 3C. Hexagon NPU
-
-After Adreno, check FastRPC access, DMA heap access and HTP backend discovery. Try a small offload first and verify placement and output before increasing it. Record unsupported operations or access failures. Do not change device permissions or run inference as root.
-
-## Unattended operation
-
-Run with standard input closed, bounded attempts and local logs. Continue independent comparisons after individual failures. Skip dependent work when model validation or device discovery fails. Publish only generated aggregate tables to RESULTS.md. Keep raw responses, local paths, models and logs out of Git. If publishing fails, keep the report locally. The automated accelerator sweeps are initial experiments. Further driver or kernel work depends on those results.
+The quality and repeat harnesses share results/inference.lock. Keep other workloads serialized as well. Do not overlap the older scripts or builds with timed inference. Missing data, an absent device, or rejected placement is an incomplete trial. Leave the existing Qwen installation unchanged. Report current service checks separately from historical evidence.

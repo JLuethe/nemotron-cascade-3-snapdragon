@@ -93,6 +93,8 @@ def run(
     layers=0,
     flags=(),
     repeats=5,
+    warmup=0,
+    cfg=None,
 ):
     global trial
     trial += 1
@@ -138,6 +140,10 @@ def run(
             or ("Adreno" not in probe.stdout and not htp)
         ):
             raise RuntimeError("Device unavailable")
+    if cfg:
+        exe = Path(cfg["binary"])
+        env.update(cfg.get("env", {}))
+        device = cfg.get("device", "none")
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -145,7 +151,7 @@ def run(
     cmd = [
         "taskset",
         "-c",
-        f"{18 - n}-17",
+        cfg["cpus"] if cfg else f"{18 - n}-17",
         exe,
         "-m",
         model,
@@ -175,7 +181,7 @@ def run(
     ]
     if not pack:
         cmd.append("--no-repack")
-    if not layers:
+    if not layers and not cfg:
         cmd[cmd.index("--device") + 1] = "none"
     cmd.extend(flags)
     with log.open("w") as f:
@@ -211,6 +217,8 @@ def run(
             answer = json.load(reply)["choices"][0]["message"]["content"]
         if not re.fullmatch(r"\s*42\.?\s*", answer or ""):
             raise ValueError("Arithmetic mismatch")
+        for _ in range(warmup):
+            measure(url)
         samples = [measure(url) for _ in range(repeats)]
         (out / f"samples-{trial}.json").write_text(json.dumps(samples))
         rss = int(

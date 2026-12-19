@@ -1,0 +1,132 @@
+[
+  {
+    "name": "native"
+  },
+  {
+    "binary": [
+      "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973/llama-server.release",
+      "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973/llama-server"
+    ],
+    "env": {
+      "LD_LIBRARY_PATH": "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973:${ACCEL_ROOT}/fastrpc-src/src/.libs"
+    },
+    "name": "vulkan-cpu"
+  },
+  {
+    "binary": [
+      "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973/llama-server.release",
+      "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973/llama-server"
+    ],
+    "env": {
+      "LD_LIBRARY_PATH": "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973:${ACCEL_ROOT}/fastrpc-src/src/.libs"
+    },
+    "name": "vulkan-ngl0",
+    "device": "Vulkan0",
+    "control": "vulkan-cpu"
+  },
+  {
+    "binary": [
+      "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973/llama-server.release",
+      "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973/llama-server"
+    ],
+    "env": {
+      "LD_LIBRARY_PATH": "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973:${ACCEL_ROOT}/fastrpc-src/src/.libs"
+    },
+    "name": "vulkan-no-op",
+    "device": "Vulkan0",
+    "control": "vulkan-ngl0",
+    "args": [
+      "--no-op-offload"
+    ]
+  },
+  {
+    "binary": [
+      "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973/llama-server.release",
+      "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973/llama-server"
+    ],
+    "env": {
+      "LD_LIBRARY_PATH": "${ACCEL_ROOT}/ubuntu-vulkan-arm64/llama-b12973:${ACCEL_ROOT}/fastrpc-src/src/.libs"
+    },
+    "name": "vulkan-cpu-moe",
+    "device": "Vulkan0",
+    "ngl": 99,
+    "args": [
+      "--cpu-moe"
+    ],
+    "control": "vulkan-cpu"
+  },
+  {
+    "binary": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/bin/llama-server",
+    "env": {
+      "LD_LIBRARY_PATH": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/lib:${ACCEL_ROOT}/fastrpc-src/src/.libs",
+      "ADSP_LIBRARY_PATH": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/lib;${ACCEL_ROOT}/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP"
+    },
+    "name": "htp-cpu"
+  },
+  {
+    "binary": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/bin/llama-server",
+    "env": {
+      "LD_LIBRARY_PATH": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/lib:${ACCEL_ROOT}/fastrpc-src/src/.libs",
+      "ADSP_LIBRARY_PATH": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/lib;${ACCEL_ROOT}/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP"
+    },
+    "name": "htp-ngl0",
+    "device": "HTP0",
+    "control": "htp-cpu"
+  },
+  {
+    "binary": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/bin/llama-server",
+    "env": {
+      "LD_LIBRARY_PATH": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/lib:${ACCEL_ROOT}/fastrpc-src/src/.libs",
+      "ADSP_LIBRARY_PATH": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/lib;${ACCEL_ROOT}/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP"
+    },
+    "name": "htp-no-op",
+    "device": "HTP0",
+    "control": "htp-ngl0",
+    "args": [
+      "--no-op-offload"
+    ]
+  },
+  {
+    "binary": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/bin/llama-server",
+    "env": {
+      "LD_LIBRARY_PATH": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/lib:${ACCEL_ROOT}/fastrpc-src/src/.libs",
+      "ADSP_LIBRARY_PATH": "${ACCEL_ROOT}/linux-arm64-snapdragon/llama-b12973/lib;${ACCEL_ROOT}/asus-firmware/QualcommBSP/NPU/qcnspmcdm8480/CDSP"
+    },
+    "name": "htp-cpu-moe",
+    "device": "HTP0",
+    "ngl": 99,
+    "args": [
+      "--cpu-moe"
+    ],
+    "control": "htp-cpu"
+  },
+  {
+    "binary": "build/vulkan/bin/llama-server",
+    "name": "pinned-cpu"
+  },
+  {
+    "binary": "build/vulkan/bin/llama-server",
+    "name": "pinned-ngl0",
+    "device": "Vulkan0",
+    "control": "pinned-cpu"
+  },
+  {
+    "binary": "build/vulkan/bin/llama-server",
+    "name": "pinned-no-op",
+    "device": "Vulkan0",
+    "control": "pinned-ngl0",
+    "args": [
+      "--no-op-offload"
+    ]
+  },
+  {
+    "binary": "build/vulkan/bin/llama-server",
+    "name": "pinned-cpu-moe",
+    "device": "Vulkan0",
+    "ngl": 99,
+    "args": [
+      "--cpu-moe"
+    ],
+    "control": "pinned-cpu"
+  }
+]
