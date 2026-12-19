@@ -1,0 +1,21 @@
+# Snapdragon X2 Elite measurements
+
+8K context, one slot. Median of three timed requests after warm-up. Identical input text, 128 output tokens. First token includes localhost HTTP latency. Peak RSS includes file-backed pages. Accelerator trials use separate backend builds.
+
+| Run | Threads | Microbatch | Repack | Prompt tok/s | Decode tok/s | First token ms | Peak GiB |
+|---|---:|---:|---|---:|---:|---:|---:|
+| Cascade Q4_K_M | 12 | 512 | True | 115.89 | 43.38 | 4359 | 30.52 |
+| Qwen4 UD-Q4_K_XL | 12 | 512 | True | 123.55 | 26.08 | 4420 | 38.27 |
+| CPU 6 | 6 | 512 | True | 60.02 | 29.22 | 8415 | 30.00 |
+| CPU 8 | 8 | 512 | True | 77.10 | 35.19 | 6551 | 30.50 |
+| CPU 10 | 10 | 512 | True | 92.37 | 39.81 | 5468 | 30.52 |
+| CPU 18 | 18 | 512 | True | 114.01 | 12.14 | 4431 | 30.52 |
+| CPU batch 128 | 12 | 128 | True | 99.48 | 34.50 | 5080 | 30.51 |
+| CPU batch 256 | 12 | 256 | True | 104.60 | 43.22 | 4829 | 30.53 |
+| CPU batch 512 | 12 | 512 | False | 97.60 | 43.13 | 5175 | 23.30 |
+| Baseline repeat | 12 | 512 | True | 106.28 | 44.91 | 4753 | 30.50 |
+| Candidate repeat | 12 | 512 | True | 105.10 | 42.85 | 4806 | 30.52 |
+
+- CPU recommendation for 512 prompt and 128 output tokens — cores 6–17, 12 threads, microbatch 512, repack True. Keep baseline unless the repeat improves by 3%.
+- vulkan 1 layers did not pass (RuntimeError).
+- htp 1 layers did not pass (RuntimeError).
