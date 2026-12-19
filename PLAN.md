@@ -1,31 +1,39 @@
-# Nemotron Cascade 3 Q4_K_M on the Zenbook A16
+# Cascade 3 Q4_K_M on Snapdragon X2 Elite
 
-Prepare one local CPU model for coding. Keep the existing Qwen4 service, models, and tuned build unchanged.
+## Overnight target · December 18–19, 2026 · Pacific time
 
-## Budget
+Complete phases 1, 2 and 3A before morning. Start the accelerator experiments in order once the CPU work has finished. The times below are estimates of effort, not fixed waits. Run one model at a time and leave the existing Qwen4 service configuration alone.
 
-- Reserve 155 GiB of free space for the local conversion. The [NVIDIA checkpoint](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/main) is 58.82 GiB across 13 shards. Allow about 59 GiB for the BF16 GGUF, 23–25 GiB for Q4_K_M, and the rest for tools and overhead. Use a single download directory and avoid a separate temporary GGUF copy.
-- Plan on 45–90 minutes at 500 Mbps sustained, including setup and a short test. At 100 Mbps the download alone takes at least 84 minutes. These are estimates. Slow storage, dependency issues, or memory pressure could extend the run.
-- Keep the laptop plugged in. Before each stage check disk and RAM availability. Pause if disk headroom drops below 20 GiB or sustained swapping starts.
+| Order | Work | Estimated time | Deliverable |
+|---|---|---|---|
+| 1 | Convert and validate Cascade 3 | 45–90 min including transfer | Checked Q4_K_M GGUF, SHA-256 and chat checks |
+| 2 | Compare with Qwen4 and document | 15–30 min | Matched CPU measurements, storage cleanup when safe |
+| 3A | Tune Oryon CPU | 1–3 h | Repeated measurements and a recommended configuration |
+| 3B | Experiment with Adreno GPU | 3–8 h research budget | Vulkan partial offload measurements or a specific blocker |
+| 3C | Experiment with Hexagon NPU | 1–3 days research budget | HTP feasibility, supported offload measurements or a specific blocker |
 
-## Execution order
+## 1. Conversion and validation
 
-1. Recheck Hugging Face for a trustworthy Q4_K_M GGUF derived from the exact [Cascade 3 checkpoint](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B). If one is available, verify provenance, file size and hash, then skip to testing. Otherwise use the following conversion steps.
-2. Work in a new ~/local-ai/nemotron-cascade-3-snapdragon directory. Start with a clean copy of the local llama.cpp revision 59b7165. Build llama-quantize, llama-server and llama-bench in a separate CPU build. Install the checkout's conversion requirements in an isolated ARM64 Python environment. Verify imports, tool versions and NemotronHForCausalLM support before downloading weights.
-3. Pin the NVIDIA repository revision. Download config, tokenizer, chat template, index and all 13 safetensors shards once into source/. Check shard sizes and SHA-256 hashes against the pinned repository metadata. Record the revision and hashes.
-4. From the new directory, run the following with the virtual environment active. Use the converter's default lazy loading. Verify architecture, tensor count, 52 layers, 128 routed experts, tokenizer and chat template in the intermediate file before quantizing.
+Reserve 155 GiB for the [NVIDIA checkpoint](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), BF16 intermediate, final Q4_K_M and tools. Use the pinned revisions in scripts/setup.sh and scripts/download.py. Resume partial transfers and verify all 13 shard hashes. Check the GGUF metadata, file boundaries, vocabulary, template and quantization. Save a checksum and run an isolated loopback server. Test chat, a Python lambda and a mock tool at 8K and 32K context capacity. These short prompts do not test long-context accuracy.
 
-```bash
-python llama.cpp/convert_hf_to_gguf.py models/source --outtype bf16 --outfile models/cascade-3-bf16.gguf
-build/bin/llama-quantize models/cascade-3-bf16.gguf models/cascade-3-Q4_K_M.gguf Q4_K_M 12
-```
+## 2. Comparison and cleanup
 
-5. Record the final hash and test locally. Check port availability first. Start with one slot and 8K context to match Qwen4. Use 12 threads on CPUs 6–17. Check the server log for the actual context allocation, tokenizer and template warnings.
+Run Cascade 3 Q4_K_M and Qwen4 35B A3B UD-Q4_K_XL with the same CPU binary, 12 threads on cores 6–17, 8K context and identical synthetic prompts. Compare prompt and generation rates, first-token latency and peak resident memory. This compares local quantizations, not model quality or a speculative decoding setup. Keep Qwen4 as the default.
 
-```bash
-sha256sum models/cascade-3-Q4_K_M.gguf > models/cascade-3-Q4_K_M.gguf.sha256
-taskset -c 6-17 build/bin/llama-server -m models/cascade-3-Q4_K_M.gguf -ngl 0 -t 12 -tb 12 -c 8192 -np 1 --jinja --host 127.0.0.1 --port 8093
-```
+After both smoke tests pass, verify the final checksum again following a fresh server load. Only then remove the 13 source shards and BF16 intermediate created by this run. Retain the GGUF, checksum, source metadata and logs. Preserve intermediates if validation fails.
 
-6. Verify a short answer, a coding task with a known unit test, and a harmless mock tool call with valid JSON arguments. Compare prompt processing, generation speed, time to first token and peak memory with Qwen4 under matching settings. Try 32K only after 8K works without sustained swap. Keep Qwen4 as the default.
-7. Restart from the final GGUF alone and repeat the smoke test. After success remove only this run's downloaded weight shards and BF16 intermediate. Retain the Q4_K_M file, checksum, metadata, build details and benchmark logs. If a stage fails, preserve verified inputs for retry.
+## 3A. Oryon CPU
+
+Sweep 6, 8, 10, 12 and 18 threads with explicit core affinity. Compare microbatch sizes and weight repacking. Repeat promising candidates against the baseline. Rank by estimated time for 512 prompt tokens and 128 generated tokens. Keep a local recommendation and publish aggregate measurements. Do not change the system-wide CPU governor or Qwen4 settings.
+
+## 3B. Adreno GPU
+
+After CPU tuning, probe Vulkan and verify device identity. Try partial layer offload in increasing steps. Check actual layer placement, arithmetic and performance against CPU. Stop increasing offload on errors. Keep the CPU path available. Explore larger splits only if results justify them.
+
+## 3C. Hexagon NPU
+
+After Adreno, check FastRPC access, DMA heap access and HTP backend discovery. Try a small offload first and verify placement and output before increasing it. Record unsupported operations or access failures. Do not change device permissions or run inference as root.
+
+## Unattended operation
+
+Run with standard input closed, bounded attempts and local logs. Continue independent comparisons after individual failures. Skip dependent work when model validation or device discovery fails. Publish only generated aggregate tables to RESULTS.md. Keep raw responses, local paths, models and logs out of Git. If publishing fails, keep the report locally. The automated accelerator sweeps are initial experiments. Further driver or kernel work depends on those results.

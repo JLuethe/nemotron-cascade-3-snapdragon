@@ -2,7 +2,7 @@
 
 Run [NVIDIA Nemotron Labs Cascade 3 30B A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) locally on an ASUS Zenbook A16 with 48 GB of shared memory and ARM64 Linux.
 
-The model activates about 3 billion parameters per token, but the full checkpoint still occupies 63.16 GB. Q4_K_M reduces the memory needed to keep the experts available during inference. This project targets the Oryon CPU using llama.cpp. Adreno GPU and Hexagon NPU acceleration are outside the current benchmark.
+The model activates about 3 billion parameters per token, but the full checkpoint still occupies 63.16 GB. Q4_K_M reduces the memory needed to keep the experts available during inference. This project targets the Oryon CPU using llama.cpp. The [experiment plan](PLAN.md) covers CPU tuning followed by Adreno Vulkan and Hexagon HTP trials.
 
 ## Status
 
@@ -40,3 +40,7 @@ benchmarks/run.sh
 This starts a temporary server at 8K and then 32K context capacity, checks short replies, Python syntax against an expected syntax tree and a mock tool call, then measures prompt processing and generation. The checks use short prompts and do not measure long-context accuracy. Inspect results/ for response JSON, server logs and llama-bench timings. No generated code is executed.
 
 See [the plan](PLAN.md) for storage estimates and comparison steps. Review [NVIDIA's license](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B#license) before redistributing model files.
+
+## Extended experiments
+
+After conversion and smoke tests, run `python3 benchmarks/extended.py` from the project root. It uses the local Qwen4 model and accelerator packages when available. Set QWEN_MODEL and ACCEL_ROOT to override the sibling project paths. Results go to results/summary.md. The benchmark does not change the default inference service. The local overnight scheduler handles cleanup and publication separately.
