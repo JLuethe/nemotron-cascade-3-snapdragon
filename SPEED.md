@@ -28,3 +28,43 @@ The initial sweeps and both conversions are complete. The Q4_0 test file is 16.7
 - Publish the mixed version as a distinct experimental download after smoke checks. Keep the original download, record limitations and remove verified temporary conversion inputs.
 
 Run `python3 benchmarks/speed.py unique` and `python3 benchmarks/speed-quality.py base q40 mixed` after conversion for the additional coding tests. The optional custom placement experiment requires the A16-specific local handoff build and firmware. It is separate from stock llama.cpp.
+
+## GGUF validation and current results
+
+- [x] Match all 401 tensor names and shapes against BF16. Check alignment, non-overlap, bounds and the end of the file.
+- [x] Match 43 architecture and tokenizer fields, including vocabulary and chat template.
+- [x] Run short chat, Python generation and mock tool checks on all three files with both CPU builds. All six configurations passed.
+- [x] Compare six different Python continuations. Median generation was 43.07 tokens/s without drafting and 43.46, 43.36 and 43.81 at caps of 4, 8 and 16. Only 6–7 draft tokens were accepted across each six-request set.
+- [ ] Repeat the ten Python output questions with both thinking settings on all models.
+- [ ] Measure repeated prompt savings, custom kernel throughput and selective accelerator placement.
+- [ ] Scan tensor values with llama.cpp, compare code perplexity and measure prediction divergence against the published Q4_K_M reference.
+- [ ] Verify local and hosted SHA-256 hashes, public range requests and the original download. Retain the original model.
+
+### CPU build comparison
+
+Generation tokens/s, median of three 128-token requests for each prompt. All runs used 12 threads on CPUs 6–17. These short synthetic timings ran alongside background file transfers. Differences of a few percent warrant repeat testing.
+
+| Model | Native repeated code | Native LRU prompt | Alternate repeated code | Alternate LRU prompt |
+|---|---:|---:|---:|---:|
+| Q4_K_M | 41.88 | 42.26 | 40.61 | 43.48 |
+| Q4_0 | 37.82 | 40.44 | 45.23 | 49.25 |
+| Q4_0 experts with Q8_0 | 38.32 | 39.25 | 39.60 | 39.61 |
+
+### Validation commands
+
+Run before deleting temporary BF16 weights. The distribution test uses a fixed source file from this repository as a small diagnostic corpus. Q4_K_M is itself quantized, so these comparisons cannot establish fidelity to NVIDIA's original weights.
+
+```bash
+PYTHONPATH=llama.cpp/gguf-py .venv/bin/python benchmarks/validate.py
+benchmarks/distribution.sh
+python3 benchmarks/prefix.py
+```
+
+The custom Q5_0 trial is restricted to the pinned little-endian ARM64 build and the tested tensor shapes. It is experimental and isolated from the standard launcher. The alternate placement tests also require the prior local A16 accelerator builds described above.
+
+```bash
+mkdir -p results/speed
+cc -O3 -fPIC -shared -march=armv8.6-a+dotprod kernels/q5.c -o results/speed/q5.so
+python3 kernels/check.py
+python3 benchmarks/custom.py
+```
