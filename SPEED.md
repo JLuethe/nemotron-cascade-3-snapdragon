@@ -37,7 +37,7 @@ Run `python3 benchmarks/speed.py unique` and `python3 benchmarks/speed-quality.p
 - [x] Compare six different Python continuations. Median generation was 43.07 tokens/s without drafting and 43.46, 43.36 and 43.81 at caps of 4, 8 and 16. Only 6–7 draft tokens were accepted across each six-request set.
 - [ ] Repeat the ten Python output questions with both thinking settings on all models.
 - [ ] Measure repeated prompt savings, custom kernel throughput and selective accelerator placement.
-- [ ] Scan tensor values with llama.cpp, compare code perplexity and measure prediction divergence against the published Q4_K_M reference.
+- [x] Scan tensor values with llama.cpp, compare code perplexity and measure prediction divergence against the published Q4_K_M reference.
 - [ ] Verify local and hosted SHA-256 hashes, public range requests and the original download. Retain the original model.
 
 ### CPU build comparison
@@ -75,3 +75,5 @@ python3 benchmarks/custom.py
 Follow [PLAN.md](PLAN.md) for the current run order and cleanup conditions. The three-chunk distribution.sh run is a pilot only. Use `python3 benchmarks/kld.py` before cleanup. Require both corpora and all six comparisons. If the reference is later removed, saved logits can be reused with the same configuration. Do not use a stale completion marker.
 
 Run `python3 benchmarks/repeat.py --require-idle` for shuffled CPU trials and add `--configs benchmarks/repeat-accel.example.json` for local accelerator controls. Rebuild a report with `--analyze results/repeat/<timestamp>/runs.jsonl`. Both new scripts take the same inference lock. Keep older standalone commands separate.
+
+All six [BF16 comparisons](QUALITY.md) completed on the two evaluation corpora.
