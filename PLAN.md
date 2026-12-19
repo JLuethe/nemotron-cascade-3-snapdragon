@@ -2,7 +2,9 @@
 
 ## Release decisions
 
-Preserve the original Q4_K_M download and the local BF16 conversion. The mixed GGUF is staged locally. The smoke tests establish basic compatibility only. Do not publish the mixed candidate until the two-corpus quality comparison is complete, the results are reviewed and the limitations are documented. A timeout or an incomplete result must not trigger cleanup.
+Completed December 19. Both [public model files](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/tree/main) passed size, checksum and anonymous range checks. The mixed file is experimental. [Quality](QUALITY.md) and [repeat results](RESULTS.md) document the tradeoffs and failed trials.
+
+Both 40-chunk BF16 reference files, their hashes, metadata and the six comparison rows passed verification. The temporary BF16 conversion and source shards were then removed. The machine retains both reference logits, three local quantizations and raw telemetry. Future comparisons can reuse the verified logits with the original settings. The release checklist below records the run order.
 
 ## Execution order
 

@@ -4,6 +4,8 @@ Run [NVIDIA Nemotron Labs Cascade 3 30B A3B](https://huggingface.co/nvidia/Nemot
 
 The model activates about 3 billion parameters per token, but the full checkpoint still occupies 63.16 GB. Q4_K_M reduces the memory needed to keep the experts available during inference. This project targets the Oryon CPU using llama.cpp. The [experiment plan](PLAN.md) covers CPU tuning followed by Adreno Vulkan and Hexagon HTP trials.
 
+See [the December 19 results](RESULTS.md) for the shuffled trials, tool-call limitations and CPU-only Snapdragon release comparison.
+
 ## Download the GGUFs
 
 [Experimental mixed GGUF · 17.60 GiB](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/cascade-3-Q4_0-experts-Q8_0.gguf?download=true) · [BF16 quality comparisons](QUALITY.md)

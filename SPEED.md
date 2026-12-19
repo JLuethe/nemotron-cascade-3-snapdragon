@@ -10,6 +10,8 @@ Use the published Q4_K_M as the control. Keep every candidate separate. Overlap 
 
 Record errors and continue independent trials. Rank only configurations that pass smoke checks. Retain raw measurements locally and report limitations. Do not replace the published model.
 
+See [completed repeat trials and limitations](RESULTS.md) for the final results.
+
 ## Preliminary results
 
 The first sweep reached 83.72 generated tokens/s with a draft cap of 16 on an intentionally repetitive Python continuation, versus 42.33 without drafting. The first unseen LRU cache request reached 44.78 versus 44.52 tokens/s, with no accepted drafts. Later repeats can reuse text across requests. Some generated output hashes differed. The repetitive result is not representative of general coding speed.
@@ -25,7 +27,7 @@ The initial sweeps and both conversions are complete. The Q4_0 test file is 16.7
 - Compare strict placement and drafting across the three models. Verify checksums and actual tensor types.
 - Test an isolated NEON implementation of the Q5_0 × Q8_0 dot product. Check 896 randomized results against the initialized native library before use. Retain the native implementation unless repeat tests justify a switch.
 - Measure prefix reuse on paired requests. Compare Adreno and Hexagon projection placement with a matching CPU control on the local experimental build. Test the HTP prompt to CPU generation handoff separately.
-- Defer the mixed release until both BF16 quality comparisons are reviewed. Keep the original download and retain the reference until the [release checks](PLAN.md) pass.
+- Both BF16 comparisons passed review and the mixed variant was published as experimental. Keep the original download and retain the reference until the [release checks](PLAN.md) pass.
 
 Run `python3 benchmarks/speed.py unique` and `python3 benchmarks/speed-quality.py base q40 mixed` after conversion for the additional coding tests. The optional custom placement experiment requires the A16-specific local handoff build and firmware. It is separate from stock llama.cpp.
 
@@ -35,10 +37,10 @@ Run `python3 benchmarks/speed.py unique` and `python3 benchmarks/speed-quality.p
 - [x] Match 43 architecture and tokenizer fields, including vocabulary and chat template.
 - [x] Run short chat, Python generation and mock tool checks on all three files with both CPU builds. All six configurations passed.
 - [x] Compare six different Python continuations. Median generation was 43.07 tokens/s without drafting and 43.46, 43.36 and 43.81 at caps of 4, 8 and 16. Only 6–7 draft tokens were accepted across each six-request set.
-- [ ] Repeat the ten Python output questions with both thinking settings on all models.
-- [ ] Measure repeated prompt savings, custom kernel throughput and selective accelerator placement.
+- [x] Repeat the ten Python output questions with both thinking settings on all models.
+- [x] Measure repeated prompt savings, custom kernel throughput and selective accelerator placement.
 - [x] Scan tensor values with llama.cpp, compare code perplexity and measure prediction divergence against the published Q4_K_M reference.
-- [ ] Verify local and hosted SHA-256 hashes, public range requests and the original download. Retain the original model.
+- [x] Verify local and hosted SHA-256 hashes, public range requests and the original download. Retain the original model.
 
 ### CPU build comparison
 

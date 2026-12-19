@@ -1,5 +1,35 @@
 # Snapdragon X2 Elite measurements
 
+## December 19 follow-up
+
+**The experimental mixed model processed prompts fastest on the Snapdragon release binary running CPU-only.** In six paired rounds against Q4_K_M on that same binary, estimated time for 512 input and 128 output tokens fell by 36% (ratio 0.640, paired bootstrap interval 0.635–0.645). Prompt throughput increased from 126.80 to 340.83 tokens/s. Generation decreased from 46.49 to 44.72 tokens/s. These are synthetic, warmed-up measurements. They do not predict all coding workloads.
+
+- [CPU settings](CPU.md) covers five rounds each. The 256 versus 512 microbatch effect was inside the 3% margin. Disabling repacking saved 7.23 GiB of peak RSS, with 6.1% higher estimated time.
+- [CPU builds](BUILDS.md) compares native, pinned Vulkan, Vulkan release and Snapdragon release servers without accelerator offload. The label htp-cpu identifies the binary. No NPU layers were used. These tests require the external A16 packages. Run repeat.py with benchmarks/repeat-cpu-builds.json using five rounds with seed 19 and two supplemental rounds with seed 31.
+- [Accelerator controls](ACCELERATORS.md) compare devices, operation offload and CPU-resident experts. Vulkan at zero layers with operation offload enabled sped up prompts and slowed generation relative to disabling it. The GPU split keeping experts on CPU cost more overall. The HTP split failed arithmetic five times. No accelerator path is recommended from these trials.
+- [BF16 fidelity](QUALITY.md) covers 10,200 scored tokens per corpus. The mixed GGUF had the closest mean KL of these three candidates on both samples.
+
+Across 115 shuffled starts the harness recorded USB power and no other detected llama-server, llama-perplexity or llama-bench process at each start. It recorded frequencies and thermal zones every half second. Three load timeouts and five arithmetic failures were excluded from timing. Bootstrap intervals are exploratory with these sample sizes.
+
+### Coding checks
+
+| Model | Thinking off, 32-token limit | Thinking on, 1024-token limit |
+|---|---|---|
+| Q4_K_M | 1 correct, 9 wrong | 9 correct, 1 truncated |
+| Q4_0 | 2 correct, 8 wrong | 7 correct, 1 wrong, 2 truncated |
+| Mixed | 2 correct, 8 wrong | 9 correct, 1 truncated |
+
+These ten Python questions check exact output. Truncation is separate from a wrong answer. Every thinking-enabled response separated reasoning from content. Thinking and token budget changed together. The mixed model matched the tool matrix below on the native server, with peak process RSS of 34.76 GiB at 8K and 34.89 GiB at 32K during short requests. On the Snapdragon CPU-only binary both thinking-enabled calls passed, but both thinking-disabled calls failed, including required selection.
+
+### Additional experiments
+
+- All 18 drafted continuations matched the no-draft token sequence across six distinct prompts and three caps. Repetitive code benefited much more than first attempts. Different greedy outputs in earlier replay tests alone do not prove a decoding defect.
+- The isolated Q5 kernel matched 896 dot products. Two exploratory LRU runs measured 49.05 tokens/s each against controls of 47.53 and 48.37. This is insufficient to change the default.
+- Selective Adreno and Hexagon projection placement and the experimental HTP-to-CPU handoff all failed a chat smoke check. Exclude them from speed rankings.
+- Reusing a 1,163-token Python prompt with only the ending changed reduced median second-request prompt evaluation from 11,797 ms to 60 ms across three pairs. The server evaluated four tokens on each cache hit. This is a best-case prefix test, not an end-to-end agent benchmark.
+
+## Initial screen
+
 8K context, one slot. Median of three timed requests after warm-up. Identical input text, 128 output tokens. First token includes localhost HTTP latency. Peak RSS includes file-backed pages. Accelerator trials use separate backend builds.
 
 | Run | Threads | Microbatch | Repack | Prompt tok/s | Decode tok/s | First token ms | Peak GiB |
