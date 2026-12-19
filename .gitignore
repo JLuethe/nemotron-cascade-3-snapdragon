@@ -1,0 +1,11 @@
+/models/
+/llama.cpp/
+/build/
+/.venv/
+/results/
+*.gguf
+*.safetensors
+*.bin
+*.log
+__pycache__/
+.env

@@ -1,0 +1,42 @@
+# Nemotron Cascade 3 on Snapdragon X2 Elite
+
+Run [NVIDIA Nemotron Labs Cascade 3 30B A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) locally on an ASUS Zenbook A16 with 48 GB of shared memory and ARM64 Linux.
+
+The model activates about 3 billion parameters per token, but the full checkpoint still occupies 63.16 GB. Q4_K_M reduces the memory needed to keep the experts available during inference. This project targets the Oryon CPU using llama.cpp. Adreno GPU and Hexagon NPU acceleration are outside the current benchmark.
+
+## Status
+
+The native CPU tools build on the A16. The tokenizer and chat template export passed metadata checks with the pinned converter. Full inference results are pending. The repository contains scripts and documentation only.
+
+## Build and convert
+
+Use a 64-bit Linux machine with Git, Bash, Python 3, uv, CMake, Make, a C++ compiler, curl and util-linux. Allow 155 GiB for this workflow plus free space for normal system use. The scripts target CPU IDs 6–17 on the A16. Adjust the affinity for other hardware.
+
+```bash
+git clone https://github.com/JLuethe/nemotron-cascade-3-snapdragon.git
+cd nemotron-cascade-3-snapdragon
+scripts/setup.sh
+scripts/convert.sh
+```
+
+The download script checks each shard against NVIDIA's pinned metadata. Interrupted transfers can resume by rerunning the conversion command. The converter writes a BF16 intermediate before producing a Q4_K_M GGUF and SHA-256 checksum under models/. The original shards and intermediate remain on disk for recovery until you remove them after testing.
+
+## Run
+
+```bash
+scripts/serve.sh
+```
+
+The OpenAI-compatible endpoint listens on http://127.0.0.1:8093/v1 with one slot and an 8192-token context. Override PORT or CONTEXT in the environment.
+
+## Test
+
+Stop the interactive server before running the following command.
+
+```bash
+benchmarks/run.sh
+```
+
+This starts a temporary server at 8K and then 32K context capacity, checks short replies, Python syntax against an expected syntax tree and a mock tool call, then measures prompt processing and generation. The checks use short prompts and do not measure long-context accuracy. Inspect results/ for response JSON, server logs and llama-bench timings. No generated code is executed.
+
+See [the plan](PLAN.md) for storage estimates and comparison steps. Review [NVIDIA's license](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B#license) before redistributing model files.

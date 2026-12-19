@@ -1,0 +1,47 @@
+"""Fetch the pinned checkpoint with resumable downloads and digest checks."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+
+repo = "nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+revision = "69f8b672dd1512d2c3025183798d2276ef400c52"
+root = Path("models/source")
+root.mkdir(parents=True, exist_ok=True)
+manifest = json.loads(subprocess.check_output([
+    "curl", "-fsSL", "--retry", "4",
+    f"https://huggingface.co/api/models/{repo}/revision/{revision}?blobs=true"
+]))
+assert manifest["sha"] == revision
+files = [x for x in manifest["siblings"] if x["rfilename"].endswith((".json", ".jinja", ".safetensors"))]
+assert sum(x["rfilename"].endswith(".safetensors") for x in files) == 13
+Path("models/manifest.json").write_text(json.dumps(files, indent=2))
+
+def fetch(item):
+    name = item["rfilename"]
+    assert Path(name).name == name
+    dest = root / name
+    part = dest.with_suffix(dest.suffix + ".part")
+    if not dest.exists():
+        print("Downloading", name, flush=True)
+        if not part.exists() or part.stat().st_size < item["size"]:
+            subprocess.run(["curl", "-fsSL", "--retry", "6", "--speed-limit", "1024",
+                            "--speed-time", "90", "-C", "-", "-o", str(part),
+                            f"https://huggingface.co/{repo}/resolve/{revision}/{name}"], check=True)
+    path = dest if dest.exists() else part
+    if path.stat().st_size != item["size"]:
+        raise ValueError(f"Wrong size for {path}")
+    with path.open("rb") as f:
+        if "lfs" in item:
+            valid = hashlib.file_digest(f, "sha256").hexdigest() == item["lfs"]["sha256"]
+        else:
+            valid = hashlib.sha1(f"blob {item['size']}\0".encode() + f.read()).hexdigest() == item["blobId"]
+    if not valid:
+        raise ValueError(f"Digest mismatch for {path}")
+    if path == part:
+        part.rename(dest)
+    print("Verified", name, flush=True)
+
+with ThreadPoolExecutor(max_workers=3) as pool:
+    list(pool.map(fetch, sorted(files, key=lambda x: x["size"])))
