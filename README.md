@@ -27,6 +27,52 @@ Run `scripts/setup.sh` if you need the local CPU build. With the prebuilt GGUF y
 
 The [CPU benchmarks](RESULTS.md) cover prompt processing and generation on the Zenbook A16. Chat and a basic Python generation check passed. Short mock tool tests passed at 8K and 32K context capacity with thinking enabled. With thinking disabled, automatic tool selection returned prose. See [the settings matrix](RESULTS.md#tool-calling).
 
+## Why the first GGUF was larger than expected
+
+We tried Q4_K_M on a Snapdragon laptop and got a 22.83 GiB file. That works out to **6.21 bits per weight**. Q4_K_M already mixes formats, but the conversion log showed something else going on in the largest tensors.
+
+Q4_K and Q6_K need rows that divide evenly into blocks of 256 weights. One expert matrix has 1,856 weights per row. Seven blocks fit, with 64 weights left over. llama.cpp switched the **whole tensor** to a compatible format. The other routed expert row width, 2,688, also failed that check.
+
+We checked all 46 routed expert tensors in the GGUF against the log. **35 ended up in Q5_0 and 11 in Q8_0.** Together those tensors hold about 93% of the model's weights. Each mixture-of-experts layer selects six of 128 routed experts per token, but the file stores them all.
+
+| GGUF | Routed expert matrices | File size | Bits per weight |
+|---|---|---:|---:|
+| Q4_K_M | 35 Q5_0 and 11 Q8_0 | 22.83 GiB | 6.21 |
+| Experimental mixed | 46 Q4_0 | 17.60 GiB | 4.79 |
+
+We calculated each average as the file size in bytes times eight divided by the parameter count. That includes scales and GGUF metadata. Runtime memory also depends on repacking, context and buffers.
+
+### How we chose the formats
+
+We started again from the BF16 GGUF. Q4_0 and Q8_0 use 32-weight blocks, so both expert row widths fit evenly. We chose to spend fewer bits on the large pool of routed experts and more on paths shared across tokens.
+
+| Format | Tensors | What we stored |
+|---|---:|---|
+| Q4_0 | 46 | Routed expert up and down projections |
+| Q8_0 | 118 | Attention and Mamba projections, shared expert projections, token embeddings and output weights |
+| FP32 | 237 | Router weights, normalization weights, biases and other small tensors |
+
+The mixed file is 5.23 GiB smaller than Q4_K_M. It also matched BF16's most likely next token more often on our Python and WikiText-2 samples. Those checks measure agreement with BF16. Coding ability needs separate tests.
+
+[Quality measurements](QUALITY.md) · [Mixed conversion script](benchmarks/speed-quant.sh) · [llama.cpp fallback logic](https://github.com/ggml-org/llama.cpp/blob/59b716523f1ba73be12a9f0f51eb4c072b7fa523/src/llama-quant.cpp#L470-L510)
+
+To inspect either file after setup, run this from the project root. It reads tensor metadata and calculates the average from the full file size.
+
+```bash
+PYTHONPATH=llama.cpp/gguf-py .venv/bin/python - models/cascade-3-Q4_K_M.gguf <<'PYTHON'
+from collections import Counter
+from pathlib import Path
+import sys
+from gguf import GGUFReader
+
+path = Path(sys.argv[1])
+tensors = GGUFReader(path).tensors
+count = sum(int(t.n_elements) for t in tensors)
+print(f"{path.stat().st_size * 8 / count:.2f} bits per weight")
+print(Counter(t.tensor_type.name for t in tensors if "_exps." in t.name))
+PYTHON
+```
+
 ## Build and convert
 
 Use a 64-bit Linux machine with Git, Bash, Python 3, uv, CMake, Make, a C++ compiler, curl and util-linux. Allow 155 GiB for this workflow plus free space for normal system use. The scripts target CPU IDs 6–17 on the A16. Adjust the affinity for other hardware.
