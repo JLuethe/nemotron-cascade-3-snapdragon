@@ -12,6 +12,7 @@
 struct trace {
     std::ofstream raw;
     bool error=false;
+    bool routes_only=false;
 };
 
 static bool observe(ggml_tensor *t, bool ask, void *user) {
@@ -19,7 +20,7 @@ static bool observe(ggml_tensor *t, bool ask, void *user) {
     int layer=-1;
     const bool ids=std::sscanf(t->name,"ffn_moe_topk-%d",&layer)==1;
     const bool act=std::sscanf(t->name,"ffn_moe_relu_sqr-%d",&layer)==1;
-    if (ask) return ids || act;
+    if (ask) return ids || (act && !s.routes_only);
     const int rows=ids ? 1 : 6;
     const int width=ids ? 6 : 1856;
     const int tokens=t->ne[ids ? 1 : 2];
@@ -42,7 +43,8 @@ static bool observe(ggml_tensor *t, bool ask, void *user) {
 }
 
 int main(int argc,char **argv) {
-    if (argc!=3 && argc!=4) return 2;
+    const bool routes_only=argc==5 && std::strcmp(argv[4],"--routes-only")==0;
+    if (argc!=3 && argc!=4 && !routes_only) return 2;
     std::ifstream file(argv[2]);
     std::string input((std::istreambuf_iterator<char>(file)),{});
     if (input.empty() || input.size()>4096) return 3;
@@ -59,10 +61,11 @@ int main(int argc,char **argv) {
     auto c=llama_context_default_params();
     c.n_ctx=512;
     c.n_batch=c.n_ubatch=256;
-    c.n_threads=c.n_threads_batch=2;
+    c.n_threads=c.n_threads_batch=routes_only ? 4 : 2;
     c.offload_kqv=c.op_offload=false;
     trace s;
-    if (argc==4) {
+    s.routes_only=routes_only;
+    if (argc>=4) {
         s.raw.open(argv[3],std::ios::binary);
         if (!s.raw) return 6;
         c.cb_eval=observe;
@@ -89,7 +92,7 @@ int main(int argc,char **argv) {
         std::printf("pair %d %d %ld\n",tokens[j],tokens[j+1],long(top-row));
     }
     if (!std::isfinite(loss)) return 12;
-    if (argc==4) {
+    if (argc>=4) {
         s.raw.close();
         if (!s.raw.good()) return 13;
     }
