@@ -1,6 +1,6 @@
 # Nemotron Cascade 3 on Snapdragon X2 Elite
 
-[Planned V2 experiments](research/v2/README.md) compare IQ4_NL and Q5_0 expert weights on Snapdragon. The downloads below are V1 and the original baseline.
+[V2b experiments](research/v2/README.md) compare a same-size IQ4_NL build against the V1 Q4_0 control on Snapdragon. The downloads below are V1 and the original baseline.
 
 We wanted to run [NVIDIA Nemotron Labs Cascade 3 30B A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) on an ASUS Zenbook A16 with 48 GB of shared memory and ARM64 Linux. Our first 4-bit preset produced a larger file than we expected. Looking at the tensor shapes led us to try different formats for routed experts and shared weights.
 

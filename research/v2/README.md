@@ -158,3 +158,18 @@ All 13 checkpoint files passed their manifest checks. The [new BF16 digest](evid
 [The build receipt](evidence/v2b.json) records two quantization workers, no importance matrix and the pin. Both V1 and V2b occupy exactly 18,898,091,424 bytes. Of 401 tensors, 46 routed expert weights changed from Q4_0 to IQ4_NL. All 237 F32 and 118 Q8_0 payloads had identical SHA-256 hashes independent of file offsets. [Payload inventory](evidence/v2b-payloads.json)
 
 The guarded build took 606.79 seconds including verification and hashing. Peak temperature was 59.8°C. The separate payload audit took 16.21 seconds and peaked at 52.3°C. These are process wall times. No weights are published here.
+
+## Matched short evaluation
+
+On the original V1 code and WikiText-2 corpora, each model scored the same token histories across four prefixes per corpus, using two CPU threads on cores 0 and 1, repacking disabled. There were 506 next-token predictions per model. The two models differed on 62 winners. These differences alone do not say which is better.
+
+The mean document-level V2b minus V1 loss was −0.00078 nats. The paired bootstrap interval ran from −0.06516 to +0.05268, so the eight documents cannot establish a loss improvement. [Per-document scores](evidence/scores.csv) and [bootstrap result](evidence/report.json) are independent of the saved-logit test.
+
+For timing, run llama-bench on cores 0–3 with four threads, 512 batch and microbatch, flash attention enabled, devices none, zero GPU layers, repack 0, 32 prompt tokens, 16 generated tokens and two repetitions. Use V1, V2b, V2b, V1 launch order. These are warm synthetic benchmarks at depth zero. [Raw samples](evidence/pp32.csv) peaked at 48.2°C across all four launches.
+
+| Mean tokens/s | V1 | V2b | Change |
+|---|---:|---:|---:|
+| Prompt 32 | 27.905 | 27.714 | −0.68% |
+| Generation 16 | 17.352 | 17.132 | −1.26% |
+
+For the first 255 scored positions of the code reference, mean KL was [0.023976 on V1](evidence/v1-code-1.json) and [0.014489 on V2b](evidence/v2b-code-1.json). The stored BF16 distribution used 12 threads and batch 2048. Both comparisons used four threads and batch 512. This is a separate evaluation protocol. The immutable 40-chunk reference remains intact. The pinned reader loads all token IDs before shortening the evaluated chunk count.
