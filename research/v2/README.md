@@ -1,6 +1,6 @@
 # Cascade 3 V2 experiments on Snapdragon
 
-**Status** The activation study is complete. Full-model evaluation is pending. [V1](../../README.md) remains available. The goal is to see if the expert format that improved WikiText fidelity on another machine also improves Python predictions without a large cost in CPU inference time.
+**Status** V2b passed build and tensor checks on the X2. The activation study is complete. [V1](../../README.md) remains available. The goal is to see if the expert format that improved WikiText fidelity on another machine also improves Python predictions without a large cost in CPU inference time.
 
 ## Credit and starting point
 
@@ -150,3 +150,11 @@ python research/v2/routing.py models/source build/bin/libggml-base.so "$d/route.
 ```
 
 For loss only, omit the final binary path. Name logs v1-wiki0.log, v2b-wiki0.log and so on. Run windows.py on the directory after both passes. A full next-token history check precedes the paired bootstrap. Keep activations and per-token predictions out of Git.
+
+## V2b build verification on December 20
+
+All 13 checkpoint files passed their manifest checks. The [new BF16 digest](evidence/reference.json) matched the archived V1 reference. Conversion and download monitoring peaked at 54.8°C. This includes the successful resumed stage. A previous stream reset and a TLS connection reset interrupted the download. The fetcher resumes verified byte ranges and rechecks complete files.
+
+[The build receipt](evidence/v2b.json) records two quantization workers, no importance matrix and the pin. Both V1 and V2b occupy exactly 18,898,091,424 bytes. Of 401 tensors, 46 routed expert weights changed from Q4_0 to IQ4_NL. All 237 F32 and 118 Q8_0 payloads had identical SHA-256 hashes independent of file offsets. [Payload inventory](evidence/v2b-payloads.json)
+
+The guarded build took 606.79 seconds including verification and hashing. Peak temperature was 59.8°C. The separate payload audit took 16.21 seconds and peaked at 52.3°C. These are process wall times. No weights are published here.
