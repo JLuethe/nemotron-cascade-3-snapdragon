@@ -26,6 +26,34 @@ class V2Tests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("--execute", result.stderr)
 
+    def test_interrupted_candidate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            old = Path.cwd()
+            try:
+                os.chdir(folder)
+                Path("models").mkdir()
+                lab.OUT.mkdir(parents=True)
+                lab.BF.write_bytes(b"reference")
+                lab.save(lab.OUT/"reference.json", {"sha256":lab.sha(lab.BF)})
+                v1=Path("models/speed-mixed.gguf")
+                v1.write_bytes(b"control")
+                partial=Path("models/v2b.partial.gguf")
+                def interrupt(cmd,check):
+                    self.assertEqual(cmd[-1],"2")
+                    partial.write_bytes(b"partial")
+                    raise InterruptedError
+                with patch.object(lab,"space"), patch.object(subprocess,"run",side_effect=interrupt):
+                    with self.assertRaises(InterruptedError):
+                        lab.build("v2b",None,2)
+                    with self.assertRaisesRegex(SystemExit,"incomplete"):
+                        lab.build("v2b",None,2)
+                self.assertEqual(v1.read_bytes(),b"control")
+                self.assertEqual(partial.read_bytes(),b"partial")
+                self.assertFalse(Path("models/v2b.gguf").exists())
+                self.assertFalse((lab.OUT/"v2b.json").exists())
+            finally:
+                os.chdir(old)
+
     def test_recipes(self):
         for name, (up, down, calibrated, _) in lab.RECIPES.items():
             matrix = Path("calibration.gguf") if calibrated else None
@@ -65,6 +93,7 @@ class V2Tests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         lab.build("v2b", None)
                 self.assertFalse(Path("models/v2b.gguf").exists())
+                Path("models/v2b.partial.gguf").rename("models/rejected.gguf")
                 with patch.object(lab, "validate", return_value={}):
                     lab.build("v2b", None)
                 receipt = json.loads((lab.OUT / "v2b.json").read_text())

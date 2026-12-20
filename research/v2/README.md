@@ -102,3 +102,11 @@ Run one candidate at a time and change the candidate name in the test commands. 
 2. Use held-out documents at 8K, 32K and approximately 100K tokens. Record actual input length with the model tokenizer and allocate room for output. At 100K use a 131,072-token slot initially. Ask the same factual and planted-code questions, with target locations near the start, middle and end. Score the two question types separately.
 3. Compare thinking enabled with a 4,096-token reasoning budget, unrestricted thinking and thinking disabled at the same total 8,192-token cap. Verify that the server actually enforces the budget and separates reasoning. Record first visible text, finish reason, answer rate, truncations and correctness. Keep sampling and prompt identical within each pair. Test alternative sampling separately.
 4. Report failed loads and missing answers. Publish a new experimental download only after checking fidelity, speed, memory and task behavior. Retain V1 and credit the original IQ4_NL experiment.
+
+## Input audit on the A16
+
+The V1 control has 401 tensors. The dry run assigned 237 F32 tensors, 118 Q8_0 tensors and 46 routed weights to unique rules. All 46 routed matrices currently use Q4_0. Use the original BF16 checkpoint for quantization. The V1 file is only a comparison control.
+
+Run `PYTHONPATH=llama.cpp/gguf-py .venv/bin/python research/v2/audit.py "$control"` to print the complete rule map. Add `--candidate models/v2b.gguf` to check tensor names, shapes, encodings and SHA-256 of preserved payloads independently of file offsets. This second check needs both real files.
+
+The build accepts `--quant-threads 2` for a lower concurrency test and reserves 20 GiB beyond each stage's estimate. An interrupted candidate remains under its partial name until inspected. The interruption fixture verifies that the control survives and no valid receipt or final model is produced. The original source manifest totals 58.84 GiB. A fresh run must budget for both the staged source and BF16 copy.

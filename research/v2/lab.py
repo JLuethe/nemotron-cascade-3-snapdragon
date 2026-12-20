@@ -42,11 +42,12 @@ def save(path, data):
 
 
 def space(gib):
-    require(shutil.disk_usage("models").free >= (gib + 10) * GIB,
-            f"Need {gib + 10} GiB free for this stage including reserve")
+    require(shutil.disk_usage("models").free >= (gib + 20) * GIB,
+            f"Need {gib + 20} GiB free for this stage including reserve")
 
 
-def quant_command(name, target, matrix=None):
+def quant_command(name, target, matrix=None, threads=12):
+    require(1 <= threads <= 18, "Set between 1 and 18 quantization threads")
     up, down, calibrated, _ = RECIPES[name]
     require(calibrated == bool(matrix), "Only v2a requires and accepts --imatrix")
     cmd = ["build/bin/llama-quantize"]
@@ -59,7 +60,7 @@ def quant_command(name, target, matrix=None):
     ]:
         cmd += ["--tensor-type", pattern + "=" + dtype.lower()]
     return cmd + ["--output-tensor-type", "q8_0", "--token-embedding-type", "q8_0",
-                  str(BF), str(target), up, "12"]
+                  str(BF), str(target), up, str(threads)]
 
 
 def check_map(tensors, name):
@@ -98,11 +99,12 @@ def prepare():
     tmp.replace(BF)
 
 
-def build(name, matrix):
+def build(name, matrix, threads=12):
     dest = Path(f"models/{name}.gguf")
     require(not dest.exists(), f"Refusing to replace {dest}")
     tmp = dest.with_suffix(".partial.gguf")
-    cmd = quant_command(name, tmp, matrix)
+    require(not tmp.exists(), "Inspect the incomplete candidate before another conversion")
+    cmd = quant_command(name, tmp, matrix, threads)
     space(RECIPES[name][3])
     digest = sha(BF)
     require(digest == json.loads((OUT / "reference.json").read_text())["sha256"],
@@ -150,6 +152,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", nargs="?", default="plan",
                         choices=["plan", "prepare", "build", "quality", "cpu"])
+    parser.add_argument("--quant-threads", type=int, default=12)
     parser.add_argument("--candidate", choices=RECIPES, default="v2b")
     parser.add_argument("--imatrix", type=Path)
     parser.add_argument("--v1", type=Path, default=Path("models/speed-mixed.gguf"))
@@ -183,7 +186,7 @@ def main():
                 if args.action == "prepare":
                     prepare()
                 else:
-                    build(args.candidate, args.imatrix)
+                    build(args.candidate, args.imatrix, args.quant_threads)
 
 
 if __name__ == "__main__":
