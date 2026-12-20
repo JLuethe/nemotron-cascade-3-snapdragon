@@ -1,0 +1,37 @@
+{
+  "model": "v2b",
+  "sha256": "0b8c2d80633ca5e1ce7c579bd4f00727499883a890cddd4ef1df0a09f4880b9c",
+  "reference": {
+    "meta": {
+      "ref_sha": "b7cb9bedbbb8cd809f2371948371f67568b07ea9b112c761bb2860b5502c130f",
+      "ctx": 512,
+      "chunks": 40,
+      "batch": 2048,
+      "binary": "2cf0ed5239ba3f34562978cdae2d087836682054c7e0ce2afd809f513c20a69a",
+      "threads": "12",
+      "corpus_sha": "173c87a53759e0201f33e0ccf978e510c2042d7f2cb78229d9a50d79b9e7dd08"
+    },
+    "sha256": "28915db23ace0975aebb8cd402f55c0d7f5cea96cd3c38d8fa7c91fd88e9f2a6"
+  },
+  "corpus": "wiki",
+  "chunks": 40,
+  "scored": 10200,
+  "threads": 4,
+  "batch": 512,
+  "stats": {
+    "ppl": 8.920286,
+    "ppl_unc": 0.240807,
+    "base": 8.776128,
+    "base_unc": 0.236053,
+    "ratio": 1.016426,
+    "ratio_unc": 0.004215,
+    "mean": 0.057879,
+    "mean_unc": 0.00113,
+    "p99": 0.530326,
+    "max": 2.295681,
+    "rms": 6.459,
+    "rms_unc": 0.166,
+    "top": 89.804,
+    "top_unc": 0.3
+  }
+}
