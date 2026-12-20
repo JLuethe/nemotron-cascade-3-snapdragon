@@ -35,3 +35,7 @@ Build tail.cpp against the pinned CPU libraries with C++17. Under the same guard
 ## Longer CPU timing control
 
 [The 512 prompt and 128 generation samples](evidence/pp512.csv) followed the same four-core protocol and launch order as the short benchmark. Each synthetic benchmark starts at depth zero. Peak temperature was 54.0°C. Mean prompt speed was 27.315 tokens/s for V1 and 27.166 for V2b (−0.55%). Generation was 17.671 and 17.644 respectively (−0.15%). These two process launches per model do not establish a repeatable speed difference. Compare within this limited-core pair only.
+
+## Calibration follow-up
+
+[All 128 synthetic records](ROUTING.md) still left 140 V1 and 141 V2b layer–expert pairs unobserved. Use a broader corpus for a future calibrated model. Keep V1 as the general default.

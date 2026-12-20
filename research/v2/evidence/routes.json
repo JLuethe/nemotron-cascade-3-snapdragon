@@ -1,0 +1,1517 @@
+{
+  "checkpoints": [
+    {
+      "records": 4,
+      "tokens": 153,
+      "peak": {
+        "v1": 48.6,
+        "v2b": 50.4
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 502,
+          "under_5": 1633,
+          "under_10": 2310,
+          "median": 4,
+          "maximum": 143,
+          "selections": 21114
+        },
+        "v2b": {
+          "unseen": 492,
+          "under_5": 1640,
+          "under_10": 2314,
+          "median": 4,
+          "maximum": 149,
+          "selections": 21114
+        }
+      }
+    },
+    {
+      "records": 8,
+      "tokens": 303,
+      "peak": {
+        "v1": 53.9,
+        "v2b": 46.3
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 400,
+          "under_5": 1090,
+          "under_10": 1673,
+          "median": 8,
+          "maximum": 284,
+          "selections": 41814
+        },
+        "v2b": {
+          "unseen": 391,
+          "under_5": 1091,
+          "under_10": 1698,
+          "median": 8,
+          "maximum": 295,
+          "selections": 41814
+        }
+      }
+    },
+    {
+      "records": 12,
+      "tokens": 458,
+      "peak": {
+        "v1": 45.9,
+        "v2b": 49.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 352,
+          "under_5": 831,
+          "under_10": 1344,
+          "median": 12,
+          "maximum": 434,
+          "selections": 63204
+        },
+        "v2b": {
+          "unseen": 333,
+          "under_5": 833,
+          "under_10": 1345,
+          "median": 11,
+          "maximum": 446,
+          "selections": 63204
+        }
+      }
+    },
+    {
+      "records": 16,
+      "tokens": 611,
+      "peak": {
+        "v1": 49.4,
+        "v2b": 47.5
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 313,
+          "under_5": 698,
+          "under_10": 1113,
+          "median": 15,
+          "maximum": 579,
+          "selections": 84318
+        },
+        "v2b": {
+          "unseen": 298,
+          "under_5": 699,
+          "under_10": 1106,
+          "median": 15,
+          "maximum": 592,
+          "selections": 84318
+        }
+      }
+    },
+    {
+      "records": 20,
+      "tokens": 765,
+      "peak": {
+        "v1": 48.2,
+        "v2b": 48.2
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 285,
+          "under_5": 578,
+          "under_10": 942,
+          "median": 20,
+          "maximum": 721,
+          "selections": 105570
+        },
+        "v2b": {
+          "unseen": 274,
+          "under_5": 582,
+          "under_10": 933,
+          "median": 19,
+          "maximum": 735,
+          "selections": 105570
+        }
+      }
+    },
+    {
+      "records": 24,
+      "tokens": 920,
+      "peak": {
+        "v1": 48.2,
+        "v2b": 49.4
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 268,
+          "under_5": 533,
+          "under_10": 850,
+          "median": 23,
+          "maximum": 865,
+          "selections": 126960
+        },
+        "v2b": {
+          "unseen": 259,
+          "under_5": 534,
+          "under_10": 843,
+          "median": 23,
+          "maximum": 881,
+          "selections": 126960
+        }
+      }
+    },
+    {
+      "records": 28,
+      "tokens": 1071,
+      "peak": {
+        "v1": 46.7,
+        "v2b": 45.9
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 251,
+          "under_5": 496,
+          "under_10": 784,
+          "median": 27,
+          "maximum": 1008,
+          "selections": 147798
+        },
+        "v2b": {
+          "unseen": 240,
+          "under_5": 499,
+          "under_10": 770,
+          "median": 27,
+          "maximum": 1025,
+          "selections": 147798
+        }
+      }
+    },
+    {
+      "records": 32,
+      "tokens": 1227,
+      "peak": {
+        "v1": 44.4,
+        "v2b": 45.1
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 240,
+          "under_5": 475,
+          "under_10": 724,
+          "median": 31,
+          "maximum": 1156,
+          "selections": 169326
+        },
+        "v2b": {
+          "unseen": 225,
+          "under_5": 474,
+          "under_10": 721,
+          "median": 31,
+          "maximum": 1177,
+          "selections": 169326
+        }
+      }
+    },
+    {
+      "records": 36,
+      "tokens": 1381,
+      "peak": {
+        "v1": 48.2,
+        "v2b": 45.5
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 234,
+          "under_5": 450,
+          "under_10": 672,
+          "median": 35,
+          "maximum": 1303,
+          "selections": 190578
+        },
+        "v2b": {
+          "unseen": 212,
+          "under_5": 445,
+          "under_10": 654,
+          "median": 34,
+          "maximum": 1324,
+          "selections": 190578
+        }
+      }
+    },
+    {
+      "records": 40,
+      "tokens": 1536,
+      "peak": {
+        "v1": 44.4,
+        "v2b": 44.0
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 228,
+          "under_5": 434,
+          "under_10": 598,
+          "median": 39,
+          "maximum": 1453,
+          "selections": 211968
+        },
+        "v2b": {
+          "unseen": 209,
+          "under_5": 423,
+          "under_10": 599,
+          "median": 38,
+          "maximum": 1476,
+          "selections": 211968
+        }
+      }
+    },
+    {
+      "records": 44,
+      "tokens": 1688,
+      "peak": {
+        "v1": 43.6,
+        "v2b": 43.2
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 222,
+          "under_5": 418,
+          "under_10": 567,
+          "median": 43,
+          "maximum": 1597,
+          "selections": 232944
+        },
+        "v2b": {
+          "unseen": 205,
+          "under_5": 406,
+          "under_10": 568,
+          "median": 42,
+          "maximum": 1623,
+          "selections": 232944
+        }
+      }
+    },
+    {
+      "records": 48,
+      "tokens": 1844,
+      "peak": {
+        "v1": 42.4,
+        "v2b": 43.2
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 214,
+          "under_5": 399,
+          "under_10": 534,
+          "median": 47,
+          "maximum": 1743,
+          "selections": 254472
+        },
+        "v2b": {
+          "unseen": 198,
+          "under_5": 394,
+          "under_10": 542,
+          "median": 45,
+          "maximum": 1770,
+          "selections": 254472
+        }
+      }
+    },
+    {
+      "records": 52,
+      "tokens": 2000,
+      "peak": {
+        "v1": 42.8,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 210,
+          "under_5": 389,
+          "under_10": 513,
+          "median": 50,
+          "maximum": 1890,
+          "selections": 276000
+        },
+        "v2b": {
+          "unseen": 195,
+          "under_5": 388,
+          "under_10": 526,
+          "median": 49,
+          "maximum": 1922,
+          "selections": 276000
+        }
+      }
+    },
+    {
+      "records": 56,
+      "tokens": 2155,
+      "peak": {
+        "v1": 43.2,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 205,
+          "under_5": 378,
+          "under_10": 501,
+          "median": 54,
+          "maximum": 2035,
+          "selections": 297390
+        },
+        "v2b": {
+          "unseen": 187,
+          "under_5": 379,
+          "under_10": 511,
+          "median": 53,
+          "maximum": 2070,
+          "selections": 297390
+        }
+      }
+    },
+    {
+      "records": 60,
+      "tokens": 2309,
+      "peak": {
+        "v1": 42.8,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 200,
+          "under_5": 369,
+          "under_10": 484,
+          "median": 59,
+          "maximum": 2171,
+          "selections": 318642
+        },
+        "v2b": {
+          "unseen": 181,
+          "under_5": 365,
+          "under_10": 492,
+          "median": 57,
+          "maximum": 2215,
+          "selections": 318642
+        }
+      }
+    },
+    {
+      "records": 64,
+      "tokens": 2465,
+      "peak": {
+        "v1": 42.4,
+        "v2b": 42.4
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 196,
+          "under_5": 361,
+          "under_10": 471,
+          "median": 62,
+          "maximum": 2317,
+          "selections": 340170
+        },
+        "v2b": {
+          "unseen": 177,
+          "under_5": 360,
+          "under_10": 477,
+          "median": 61,
+          "maximum": 2361,
+          "selections": 340170
+        }
+      }
+    },
+    {
+      "records": 68,
+      "tokens": 2618,
+      "peak": {
+        "v1": 43.2,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 193,
+          "under_5": 358,
+          "under_10": 461,
+          "median": 66,
+          "maximum": 2463,
+          "selections": 361284
+        },
+        "v2b": {
+          "unseen": 176,
+          "under_5": 350,
+          "under_10": 463,
+          "median": 65,
+          "maximum": 2509,
+          "selections": 361284
+        }
+      }
+    },
+    {
+      "records": 72,
+      "tokens": 2773,
+      "peak": {
+        "v1": 42.8,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 190,
+          "under_5": 353,
+          "under_10": 454,
+          "median": 70,
+          "maximum": 2603,
+          "selections": 382674
+        },
+        "v2b": {
+          "unseen": 175,
+          "under_5": 344,
+          "under_10": 452,
+          "median": 69,
+          "maximum": 2654,
+          "selections": 382674
+        }
+      }
+    },
+    {
+      "records": 76,
+      "tokens": 2927,
+      "peak": {
+        "v1": 42.0,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 182,
+          "under_5": 346,
+          "under_10": 439,
+          "median": 74,
+          "maximum": 2739,
+          "selections": 403926
+        },
+        "v2b": {
+          "unseen": 175,
+          "under_5": 338,
+          "under_10": 444,
+          "median": 73,
+          "maximum": 2797,
+          "selections": 403926
+        }
+      }
+    },
+    {
+      "records": 80,
+      "tokens": 3078,
+      "peak": {
+        "v1": 43.2,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 174,
+          "under_5": 339,
+          "under_10": 428,
+          "median": 77,
+          "maximum": 2882,
+          "selections": 424764
+        },
+        "v2b": {
+          "unseen": 173,
+          "under_5": 336,
+          "under_10": 432,
+          "median": 76,
+          "maximum": 2943,
+          "selections": 424764
+        }
+      }
+    },
+    {
+      "records": 84,
+      "tokens": 3233,
+      "peak": {
+        "v1": 45.9,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 170,
+          "under_5": 335,
+          "under_10": 421,
+          "median": 81,
+          "maximum": 3025,
+          "selections": 446154
+        },
+        "v2b": {
+          "unseen": 169,
+          "under_5": 327,
+          "under_10": 420,
+          "median": 79,
+          "maximum": 3092,
+          "selections": 446154
+        }
+      }
+    },
+    {
+      "records": 88,
+      "tokens": 3389,
+      "peak": {
+        "v1": 42.0,
+        "v2b": 42.4
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 166,
+          "under_5": 332,
+          "under_10": 411,
+          "median": 85,
+          "maximum": 3175,
+          "selections": 467682
+        },
+        "v2b": {
+          "unseen": 165,
+          "under_5": 324,
+          "under_10": 419,
+          "median": 83,
+          "maximum": 3242,
+          "selections": 467682
+        }
+      }
+    },
+    {
+      "records": 92,
+      "tokens": 3543,
+      "peak": {
+        "v1": 46.3,
+        "v2b": 42.0
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 162,
+          "under_5": 327,
+          "under_10": 402,
+          "median": 88,
+          "maximum": 3317,
+          "selections": 488934
+        },
+        "v2b": {
+          "unseen": 162,
+          "under_5": 321,
+          "under_10": 411,
+          "median": 87,
+          "maximum": 3388,
+          "selections": 488934
+        }
+      }
+    },
+    {
+      "records": 96,
+      "tokens": 3692,
+      "peak": {
+        "v1": 43.2,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 160,
+          "under_5": 321,
+          "under_10": 395,
+          "median": 91,
+          "maximum": 3454,
+          "selections": 509496
+        },
+        "v2b": {
+          "unseen": 158,
+          "under_5": 319,
+          "under_10": 400,
+          "median": 90,
+          "maximum": 3530,
+          "selections": 509496
+        }
+      }
+    },
+    {
+      "records": 100,
+      "tokens": 3847,
+      "peak": {
+        "v1": 46.7,
+        "v2b": 45.9
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 157,
+          "under_5": 316,
+          "under_10": 394,
+          "median": 95,
+          "maximum": 3600,
+          "selections": 530886
+        },
+        "v2b": {
+          "unseen": 157,
+          "under_5": 312,
+          "under_10": 394,
+          "median": 93,
+          "maximum": 3677,
+          "selections": 530886
+        }
+      }
+    },
+    {
+      "records": 104,
+      "tokens": 4004,
+      "peak": {
+        "v1": 45.5,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 151,
+          "under_5": 307,
+          "under_10": 391,
+          "median": 99,
+          "maximum": 3749,
+          "selections": 552552
+        },
+        "v2b": {
+          "unseen": 152,
+          "under_5": 308,
+          "under_10": 387,
+          "median": 98,
+          "maximum": 3829,
+          "selections": 552552
+        }
+      }
+    },
+    {
+      "records": 108,
+      "tokens": 4158,
+      "peak": {
+        "v1": 42.4,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 148,
+          "under_5": 303,
+          "under_10": 388,
+          "median": 103,
+          "maximum": 3892,
+          "selections": 573804
+        },
+        "v2b": {
+          "unseen": 152,
+          "under_5": 303,
+          "under_10": 377,
+          "median": 101,
+          "maximum": 3978,
+          "selections": 573804
+        }
+      }
+    },
+    {
+      "records": 112,
+      "tokens": 4315,
+      "peak": {
+        "v1": 42.8,
+        "v2b": 42.4
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 146,
+          "under_5": 299,
+          "under_10": 384,
+          "median": 107,
+          "maximum": 4044,
+          "selections": 595470
+        },
+        "v2b": {
+          "unseen": 150,
+          "under_5": 299,
+          "under_10": 370,
+          "median": 105,
+          "maximum": 4128,
+          "selections": 595470
+        }
+      }
+    },
+    {
+      "records": 116,
+      "tokens": 4468,
+      "peak": {
+        "v1": 42.8,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 145,
+          "under_5": 295,
+          "under_10": 374,
+          "median": 110,
+          "maximum": 4189,
+          "selections": 616584
+        },
+        "v2b": {
+          "unseen": 148,
+          "under_5": 298,
+          "under_10": 368,
+          "median": 109,
+          "maximum": 4275,
+          "selections": 616584
+        }
+      }
+    },
+    {
+      "records": 120,
+      "tokens": 4624,
+      "peak": {
+        "v1": 42.4,
+        "v2b": 42.0
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 144,
+          "under_5": 291,
+          "under_10": 370,
+          "median": 114,
+          "maximum": 4333,
+          "selections": 638112
+        },
+        "v2b": {
+          "unseen": 145,
+          "under_5": 292,
+          "under_10": 367,
+          "median": 114,
+          "maximum": 4421,
+          "selections": 638112
+        }
+      }
+    },
+    {
+      "records": 124,
+      "tokens": 4779,
+      "peak": {
+        "v1": 42.8,
+        "v2b": 42.4
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 141,
+          "under_5": 286,
+          "under_10": 367,
+          "median": 118,
+          "maximum": 4477,
+          "selections": 659502
+        },
+        "v2b": {
+          "unseen": 143,
+          "under_5": 290,
+          "under_10": 362,
+          "median": 117,
+          "maximum": 4569,
+          "selections": 659502
+        }
+      }
+    },
+    {
+      "records": 128,
+      "tokens": 4936,
+      "peak": {
+        "v1": 42.8,
+        "v2b": 42.8
+      },
+      "coverage": {
+        "v1": {
+          "unseen": 140,
+          "under_5": 283,
+          "under_10": 363,
+          "median": 122,
+          "maximum": 4629,
+          "selections": 681168
+        },
+        "v2b": {
+          "unseen": 141,
+          "under_5": 287,
+          "under_10": 361,
+          "median": 121,
+          "maximum": 4724,
+          "selections": 681168
+        }
+      }
+    }
+  ],
+  "layers": {
+    "1": {
+      "v1": {
+        "unseen": 0,
+        "under_5": 0,
+        "under_10": 0,
+        "median": 201,
+        "maximum": 846,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 0,
+        "under_5": 0,
+        "under_10": 0,
+        "median": 201,
+        "maximum": 846,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4936
+      ],
+      "exact_sets": 1.0,
+      "shared_fraction": 1.0
+    },
+    "3": {
+      "v1": {
+        "unseen": 1,
+        "under_5": 2,
+        "under_10": 2,
+        "median": 197,
+        "maximum": 1276,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 1,
+        "under_5": 2,
+        "under_10": 2,
+        "median": 197,
+        "maximum": 1273,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        0,
+        0,
+        0,
+        11,
+        890,
+        4035
+      ],
+      "exact_sets": 0.8174635332252836,
+      "shared_fraction": 0.9692058346839546
+    },
+    "6": {
+      "v1": {
+        "unseen": 1,
+        "under_5": 4,
+        "under_10": 4,
+        "median": 139,
+        "maximum": 3319,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 1,
+        "under_5": 3,
+        "under_10": 5,
+        "median": 142,
+        "maximum": 3347,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        0,
+        0,
+        0,
+        54,
+        1307,
+        3575
+      ],
+      "exact_sets": 0.7242706645056726,
+      "shared_fraction": 0.9522217720151269
+    },
+    "8": {
+      "v1": {
+        "unseen": 4,
+        "under_5": 11,
+        "under_10": 19,
+        "median": 89,
+        "maximum": 3091,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 3,
+        "under_5": 14,
+        "under_10": 21,
+        "median": 89,
+        "maximum": 3206,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        0,
+        0,
+        15,
+        270,
+        1897,
+        2754
+      ],
+      "exact_sets": 0.5579416531604539,
+      "shared_fraction": 0.9161939492166397
+    },
+    "10": {
+      "v1": {
+        "unseen": 7,
+        "under_5": 18,
+        "under_10": 21,
+        "median": 84,
+        "maximum": 3551,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 9,
+        "under_5": 15,
+        "under_10": 20,
+        "median": 83,
+        "maximum": 3648,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        0,
+        0,
+        11,
+        287,
+        2253,
+        2385
+      ],
+      "exact_sets": 0.4831847649918963,
+      "shared_fraction": 0.9034305780659103
+    },
+    "13": {
+      "v1": {
+        "unseen": 8,
+        "under_5": 20,
+        "under_10": 27,
+        "median": 71,
+        "maximum": 3573,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 8,
+        "under_5": 23,
+        "under_10": 24,
+        "median": 72,
+        "maximum": 3709,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        0,
+        5,
+        74,
+        657,
+        2518,
+        1682
+      ],
+      "exact_sets": 0.34076175040518636,
+      "shared_fraction": 0.8624392220421394
+    },
+    "15": {
+      "v1": {
+        "unseen": 5,
+        "under_5": 15,
+        "under_10": 24,
+        "median": 81,
+        "maximum": 2852,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 6,
+        "under_5": 18,
+        "under_10": 22,
+        "median": 76,
+        "maximum": 2999,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        2,
+        3,
+        17,
+        170,
+        1003,
+        2455,
+        1286
+      ],
+      "exact_sets": 0.26053484602917343,
+      "shared_fraction": 0.8289438141545111
+    },
+    "17": {
+      "v1": {
+        "unseen": 9,
+        "under_5": 17,
+        "under_10": 20,
+        "median": 95,
+        "maximum": 1728,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 10,
+        "under_5": 19,
+        "under_10": 22,
+        "median": 99,
+        "maximum": 1744,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        0,
+        14,
+        155,
+        847,
+        2416,
+        1504
+      ],
+      "exact_sets": 0.3047001620745543,
+      "shared_fraction": 0.8436318206374932
+    },
+    "20": {
+      "v1": {
+        "unseen": 7,
+        "under_5": 18,
+        "under_10": 27,
+        "median": 97,
+        "maximum": 4629,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 5,
+        "under_5": 15,
+        "under_10": 22,
+        "median": 99,
+        "maximum": 4724,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        3,
+        23,
+        197,
+        1179,
+        2517,
+        1017
+      ],
+      "exact_sets": 0.20603727714748785,
+      "shared_fraction": 0.8118246893571043
+    },
+    "22": {
+      "v1": {
+        "unseen": 7,
+        "under_5": 15,
+        "under_10": 18,
+        "median": 133,
+        "maximum": 2080,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 7,
+        "under_5": 13,
+        "under_10": 16,
+        "median": 124,
+        "maximum": 2141,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        4,
+        39,
+        201,
+        1017,
+        2419,
+        1256
+      ],
+      "exact_sets": 0.2544570502431118,
+      "shared_fraction": 0.8233387358184765
+    },
+    "24": {
+      "v1": {
+        "unseen": 13,
+        "under_5": 24,
+        "under_10": 32,
+        "median": 72,
+        "maximum": 4621,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 15,
+        "under_5": 26,
+        "under_10": 32,
+        "median": 71,
+        "maximum": 4544,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        5,
+        1,
+        37,
+        276,
+        1161,
+        2435,
+        1021
+      ],
+      "exact_sets": 0.20684764991896273,
+      "shared_fraction": 0.8052404105888709
+    },
+    "27": {
+      "v1": {
+        "unseen": 11,
+        "under_5": 19,
+        "under_10": 21,
+        "median": 80,
+        "maximum": 3174,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 9,
+        "under_5": 15,
+        "under_10": 19,
+        "median": 78,
+        "maximum": 3094,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        6,
+        25,
+        251,
+        1204,
+        2433,
+        1017
+      ],
+      "exact_sets": 0.20603727714748785,
+      "shared_fraction": 0.8067260940032415
+    },
+    "29": {
+      "v1": {
+        "unseen": 7,
+        "under_5": 11,
+        "under_10": 12,
+        "median": 120,
+        "maximum": 2537,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 5,
+        "under_5": 12,
+        "under_10": 14,
+        "median": 128,
+        "maximum": 2553,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        1,
+        4,
+        18,
+        157,
+        995,
+        2504,
+        1257
+      ],
+      "exact_sets": 0.2546596434359806,
+      "shared_fraction": 0.8290451107509454
+    },
+    "31": {
+      "v1": {
+        "unseen": 9,
+        "under_5": 18,
+        "under_10": 20,
+        "median": 134,
+        "maximum": 2317,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 9,
+        "under_5": 15,
+        "under_10": 19,
+        "median": 131,
+        "maximum": 2216,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        3,
+        11,
+        111,
+        876,
+        2656,
+        1279
+      ],
+      "exact_sets": 0.2591166936790924,
+      "shared_fraction": 0.8379254457050244
+    },
+    "34": {
+      "v1": {
+        "unseen": 7,
+        "under_5": 8,
+        "under_10": 9,
+        "median": 126,
+        "maximum": 1932,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 6,
+        "under_5": 9,
+        "under_10": 10,
+        "median": 120,
+        "maximum": 1996,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        3,
+        3,
+        30,
+        250,
+        1225,
+        2413,
+        1012
+      ],
+      "exact_sets": 0.20502431118314424,
+      "shared_fraction": 0.8053079416531604
+    },
+    "36": {
+      "v1": {
+        "unseen": 8,
+        "under_5": 13,
+        "under_10": 15,
+        "median": 161,
+        "maximum": 2541,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 9,
+        "under_5": 14,
+        "under_10": 16,
+        "median": 159,
+        "maximum": 2702,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        6,
+        3,
+        13,
+        216,
+        1143,
+        2556,
+        999
+      ],
+      "exact_sets": 0.20239059967585088,
+      "shared_fraction": 0.8111493787142086
+    },
+    "38": {
+      "v1": {
+        "unseen": 8,
+        "under_5": 17,
+        "under_10": 19,
+        "median": 122,
+        "maximum": 1240,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 13,
+        "under_5": 18,
+        "under_10": 20,
+        "median": 121,
+        "maximum": 1305,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        3,
+        3,
+        25,
+        236,
+        1271,
+        2412,
+        986
+      ],
+      "exact_sets": 0.19975688816855752,
+      "shared_fraction": 0.8043287412209617
+    },
+    "40": {
+      "v1": {
+        "unseen": 8,
+        "under_5": 15,
+        "under_10": 19,
+        "median": 104,
+        "maximum": 3503,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 8,
+        "under_5": 15,
+        "under_10": 20,
+        "median": 102,
+        "maximum": 3528,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        4,
+        6,
+        9,
+        181,
+        1066,
+        2468,
+        1202
+      ],
+      "exact_sets": 0.24351701782820098,
+      "shared_fraction": 0.8233049702863318
+    },
+    "43": {
+      "v1": {
+        "unseen": 5,
+        "under_5": 9,
+        "under_10": 15,
+        "median": 148,
+        "maximum": 1749,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 4,
+        "under_5": 10,
+        "under_10": 14,
+        "median": 146,
+        "maximum": 1758,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        6,
+        0,
+        23,
+        162,
+        993,
+        2537,
+        1215
+      ],
+      "exact_sets": 0.24615072933549434,
+      "shared_fraction": 0.8265464613722312
+    },
+    "45": {
+      "v1": {
+        "unseen": 1,
+        "under_5": 4,
+        "under_10": 6,
+        "median": 151,
+        "maximum": 1957,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 3,
+        "under_5": 5,
+        "under_10": 9,
+        "median": 141,
+        "maximum": 2081,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        7,
+        13,
+        143,
+        870,
+        2566,
+        1337
+      ],
+      "exact_sets": 0.2708670988654781,
+      "shared_fraction": 0.8371826039978391
+    },
+    "47": {
+      "v1": {
+        "unseen": 4,
+        "under_5": 9,
+        "under_10": 12,
+        "median": 122,
+        "maximum": 1603,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 4,
+        "under_5": 9,
+        "under_10": 13,
+        "median": 122,
+        "maximum": 1603,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        6,
+        3,
+        5,
+        56,
+        604,
+        2556,
+        1706
+      ],
+      "exact_sets": 0.34562398703403563,
+      "shared_fraction": 0.8648365748244192
+    },
+    "49": {
+      "v1": {
+        "unseen": 4,
+        "under_5": 10,
+        "under_10": 14,
+        "median": 133,
+        "maximum": 1243,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 1,
+        "under_5": 11,
+        "under_10": 14,
+        "median": 134,
+        "maximum": 1163,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        0,
+        3,
+        21,
+        188,
+        1125,
+        2476,
+        1123
+      ],
+      "exact_sets": 0.22751215559157212,
+      "shared_fraction": 0.818037547271745
+    },
+    "51": {
+      "v1": {
+        "unseen": 6,
+        "under_5": 6,
+        "under_10": 7,
+        "median": 140,
+        "maximum": 1679,
+        "selections": 29616
+      },
+      "v2b": {
+        "unseen": 5,
+        "under_5": 6,
+        "under_10": 7,
+        "median": 141,
+        "maximum": 1694,
+        "selections": 29616
+      },
+      "shared_histogram": [
+        3,
+        5,
+        2,
+        26,
+        417,
+        2477,
+        2006
+      ],
+      "exact_sets": 0.40640194489465153,
+      "shared_fraction": 0.8838465694219341
+    }
+  },
+  "both_unseen": 110,
+  "shared_histogram": [
+    39,
+    57,
+    330,
+    3076,
+    18275,
+    51161,
+    40590
+  ],
+  "exact_sets": 0.3575329434148404,
+  "shared_fraction": 0.8549873159044464
+}
