@@ -52,7 +52,7 @@ def fetch(item):
                  "-C", "-", "-o", str(part), url])
             if transfer.returncode == 0:
                 break
-            if transfer.returncode not in (6, 7, 18, 28, 52, 55, 56, 92) or attempt == 6:
+            if transfer.returncode not in (6, 7, 18, 28, 35, 52, 55, 56, 92) or attempt == 6:
                 transfer.check_returncode()
             print("Resuming", name, "after curl exit", transfer.returncode, flush=True)
             time.sleep(min(2 ** attempt, 30))
