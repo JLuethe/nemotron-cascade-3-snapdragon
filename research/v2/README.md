@@ -1,6 +1,6 @@
 # Cascade 3 V2 experiments on Snapdragon
 
-**Status: preparation only.** No Snapdragon V2 weights, quality scores or performance results have been produced. [V1](../../README.md) remains available. The goal is to see if the expert format that improved WikiText fidelity on another machine also improves Python predictions without a large cost in CPU inference time.
+**Status** The activation study is complete. Full-model evaluation is pending. [V1](../../README.md) remains available. The goal is to see if the expert format that improved WikiText fidelity on another machine also improves Python predictions without a large cost in CPU inference time.
 
 ## Credit and starting point
 
@@ -125,3 +125,28 @@ This is a narrow conversion test. The included projections use 16 common synthet
 [The split audit](split-check.json) found zero shared normalized 12-word passages between a 128-record synthetic diagnostic and the original evaluation files. Generate the diagnostic locally with `python research/v2/splits.py results/kld/corpus results/v2/diagnostic.txt`. Its purpose is to exercise routing. Calibration coverage remains to be checked before it can justify an importance matrix.
 
 For a matched document-level comparison use `python research/v2/paired_loss.py scores.csv`. Columns are document, model, tokens, mean_nll. Each document must have the same number of scored tokens under v1 and the candidate. The tool weights documents equally, pairs by document ID and reports a 95% percentile interval over 10,000 bootstrap resamples. Only synthetic validation has been performed.
+
+## V1 activation study
+
+All 13 source shards passed the pinned download checks. The probe captured the six selected expert IDs and 1,856 squared ReLU values per selection for the first four synthetic calibration records. A 153-token CPU pass produced 21,114 selections across 23 layers. [Counts and uncovered experts by layer](coverage.json) show 502 of 2,944 layer–expert pairs never selected. This is inadequate coverage for estimating importance across the whole model.
+
+Within each layer we selected the least and most frequently used **observed** expert, breaking ties by ID. The 23 rare experts had a median of one selection each and the 23 frequent ones had a median of 72. For each we used the first 32 down-projection rows from verified BF16 and quantized them with the reference CPU functions. The table gives medians of relative L2 error, first on weights and then after multiplication by the same V1 activations. A projection groups all activations for that expert.
+
+| Subset and test | Q4_0 | IQ4_NL | Q5_0 |
+|---|---:|---:|---:|
+| Rare weights | 0.08639 | 0.07895 | 0.04297 |
+| Frequent weights | 0.08627 | 0.07887 | 0.04297 |
+| Rare projections | 0.09080 | 0.08313 | 0.04491 |
+| Frequent projections | 0.08566 | 0.08029 | 0.04312 |
+
+IQ4_NL reduced projection error versus Q4_0 on 17 of 23 rare and 22 of 23 frequent examples. Q5_0 had lower medians but takes 22 bytes per block versus 18. The rare group has fewer activation samples, so this cannot isolate a causal effect of routing frequency.
+
+For reproduction, run windows.py with a new directory and --prepare pointing to the V1 corpus directory. The [evaluation prefix hashes](windows.json) identify four independent 240-character prefixes per corpus. Build probe.cpp using C++17 with the pinned llama.cpp headers and CPU-only llama, ggml-base and ggml libraries. Run under the lab guard with two CPU threads and a new output path for each trial. Example payloads from the repository root follow.
+
+```sh
+d=results/v2/windows
+"$d/probe" "$control" "$d/routing.txt" "$d/act.bin" >"$d/route.log"
+python research/v2/routing.py models/source build/bin/libggml-base.so "$d/route.log" "$d/act.bin"
+```
+
+For loss only, omit the final binary path. Name logs v1-wiki0.log, v2b-wiki0.log and so on. Run windows.py on the directory after both passes. A full next-token history check precedes the paired bootstrap. Keep activations and per-token predictions out of Git.
