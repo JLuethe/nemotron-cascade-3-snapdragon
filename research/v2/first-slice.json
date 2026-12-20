@@ -1,0 +1,50 @@
+{
+  "backbone.layers.17.mixer.experts.100.down_proj.weight": {
+    "shape": [
+      32,
+      1856
+    ],
+    "slice_fp32_sha256": "c7c328cab0dfe2e19af771bece4167b0ef65efc801150c63d0f0dd436d825aaa",
+    "results": {
+      "q4_0": {
+        "bytes": 33408,
+        "weight_relative_l2": 0.08622007690575131,
+        "probe_relative_l2": 0.08558658552244161
+      },
+      "iq4_nl": {
+        "bytes": 33408,
+        "weight_relative_l2": 0.07862009032699592,
+        "probe_relative_l2": 0.07931113281920499
+      },
+      "q5_0": {
+        "bytes": 40832,
+        "weight_relative_l2": 0.04292444574632713,
+        "probe_relative_l2": 0.04302356840899672
+      }
+    }
+  },
+  "backbone.layers.17.mixer.experts.100.up_proj.weight": {
+    "shape": [
+      32,
+      2688
+    ],
+    "slice_fp32_sha256": "a81272e53c4bfe73d29c75420ba8782ba1beeac35b691b23cd8915b4b761b318",
+    "results": {
+      "q4_0": {
+        "bytes": 48384,
+        "weight_relative_l2": 0.08651310656655836,
+        "probe_relative_l2": 0.08720497282049551
+      },
+      "iq4_nl": {
+        "bytes": 48384,
+        "weight_relative_l2": 0.07900206544585595,
+        "probe_relative_l2": 0.0805021668144575
+      },
+      "q5_0": {
+        "bytes": 59136,
+        "weight_relative_l2": 0.04303450200454644,
+        "probe_relative_l2": 0.04396190773918938
+      }
+    }
+  }
+}

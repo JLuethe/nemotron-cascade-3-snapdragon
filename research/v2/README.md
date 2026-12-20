@@ -110,3 +110,18 @@ The V1 control has 401 tensors. The dry run assigned 237 F32 tensors, 118 Q8_0 t
 Run `PYTHONPATH=llama.cpp/gguf-py .venv/bin/python research/v2/audit.py "$control"` to print the complete rule map. Add `--candidate models/v2b.gguf` to check tensor names, shapes, encodings and SHA-256 of preserved payloads independently of file offsets. This second check needs both real files.
 
 The build accepts `--quant-threads 2` for a lower concurrency test and reserves 20 GiB beyond each stage's estimate. An interrupted candidate remains under its partial name until inspected. The interruption fixture verifies that the control survives and no valid receipt or final model is produced. The original source manifest totals 58.84 GiB. A fresh run must budget for both the staged source and BF16 copy.
+
+## First source slice and calibration controls
+
+Shard 5 passed its manifest digest check. We took 32 rows in each direction for layer 17, expert 100 from the original BF16 weights and round-tripped them with the CPU reference quantizers. [Measured relative L2 error](first-slice.json) was lower for IQ4_NL at the same byte count as Q4_0. Q5_0 used 22.2% more bytes per block and gave smaller reconstruction error.
+
+| Projection | Q4_0 | IQ4_NL | Q5_0 |
+|---|---:|---:|---:|
+| Down | 0.08622 | 0.07862 | 0.04292 |
+| Up | 0.08651 | 0.07900 | 0.04303 |
+
+This is a narrow conversion test. The included projections use 16 common synthetic vectors. Neither test predicts perplexity or expert routing. To examine every fully downloaded source shard, run `python research/v2/slice_check.py models/source build/bin/libggml-base.so` with NumPy and the pinned CPU library. Each shard contributes the lexicographically first available expert in each direction.
+
+[The split audit](split-check.json) found zero shared normalized 12-word passages between a 128-record synthetic diagnostic and the original evaluation files. Generate the diagnostic locally with `python research/v2/splits.py results/kld/corpus results/v2/diagnostic.txt`. Its purpose is to exercise routing. Calibration coverage remains to be checked before it can justify an importance matrix.
+
+For a matched document-level comparison use `python research/v2/paired_loss.py scores.csv`. Columns are document, model, tokens, mean_nll. Each document must have the same number of scored tokens under v1 and the candidate. The tool weights documents equally, pairs by document ID and reports a 95% percentile interval over 10,000 bootstrap resamples. Only synthetic validation has been performed.
