@@ -143,6 +143,21 @@ def report(rows):
     (out / "summary.md").write_text("\n".join(lines) + "\n")
 
 
+def saved_references(folder, meta, texts):
+    """Never regenerate a missing or mismatched external reference."""
+    if folder.resolve() == out.resolve():
+        raise ValueError("External references must be separate from the output")
+    stamps = json.loads((folder / "base-complete.json").read_text())
+    for name, path in texts.items():
+        base = folder / f"base-{name}.kld"
+        stamp = json.loads((folder / f"base-{name}.json").read_text())
+        if (stamps.get(name) != stamp
+                or stamp["meta"] != dict(meta, corpus_sha=sha(path))
+                or not valid(base) or sha(base) != stamp["sha256"]):
+            raise ValueError(f"Incompatible external {name} reference")
+    return stamps
+
+
 def main():
     out.mkdir(parents=True, exist_ok=True)
     lock = open("results/inference.lock", "a")
@@ -158,9 +173,14 @@ def main():
     ):
         raise SystemExit("another inference process is active")
     ref = Path(os.getenv("REF", "models/speed-bf16.gguf"))
+    external = os.getenv("KLD_READ_ONLY_BASE")
+    bases = Path(external) if external else out
+    if external and (bases.resolve() == out.resolve() or not ref.is_file()):
+        raise ValueError("Use a separate reference directory and provide BF16")
     marker = out / "base-complete.json"
     old = json.loads(marker.read_text()) if marker.exists() else {}
-    marker.unlink(missing_ok=True)
+    if not external:
+        marker.unlink(missing_ok=True)
     texts = corpora()
     digest = sha(ref) if ref.exists() else old["code"]["meta"]["ref_sha"]
     meta = dict(
@@ -171,33 +191,36 @@ def main():
         binary=sha(exe),
         threads=os.getenv("THREADS", "12"),
     )
-    stamps = {}
-    for name, path in texts.items():
-        base = out / f"base-{name}.kld"
-        stamp = out / f"base-{name}.json"
-        m = dict(meta, corpus_sha=sha(path))
-        stored = json.loads(stamp.read_text()) if stamp.exists() else {}
-        if (
-            stored.get("meta") != m
-            or not valid(base)
-            or sha(base) != stored.get("sha256")
-        ):
-            if not ref.is_file():
-                raise ValueError(f"Cannot restore {name} without reference")
-            if shutil.disk_usage(out).free < chunks * 67000000 + 5 * 2**30:
-                raise OSError("Low disk space")
-            tmp = base.with_suffix(".partial")
-            tmp.unlink(missing_ok=True)
-            res = run(
-                ref, out / f"base-{name}.log", "-f", path, "--kl-divergence-base", tmp
-            )
-            if "Final estimate: PPL" not in res or not valid(tmp):
-                raise ValueError("Incomplete reference " + name)
-            tmp.replace(base)
-            stored = dict(meta=m, sha256=sha(base))
-            save(stamp, stored)
-        stamps[name] = stored
-    save(marker, stamps)
+    if external:
+        stamps = saved_references(bases, meta, texts)
+    else:
+        stamps = {}
+        for name, path in texts.items():
+            base = out / f"base-{name}.kld"
+            stamp = out / f"base-{name}.json"
+            m = dict(meta, corpus_sha=sha(path))
+            stored = json.loads(stamp.read_text()) if stamp.exists() else {}
+            if (
+                stored.get("meta") != m
+                or not valid(base)
+                or sha(base) != stored.get("sha256")
+            ):
+                if not ref.is_file():
+                    raise ValueError(f"Cannot restore {name} without reference")
+                if shutil.disk_usage(out).free < chunks * 67000000 + 5 * 2**30:
+                    raise OSError("Low disk space")
+                tmp = base.with_suffix(".partial")
+                tmp.unlink(missing_ok=True)
+                res = run(
+                    ref, out / f"base-{name}.log", "-f", path, "--kl-divergence-base", tmp
+                )
+                if "Final estimate: PPL" not in res or not valid(tmp):
+                    raise ValueError("Incomplete reference " + name)
+                tmp.replace(base)
+                stored = dict(meta=m, sha256=sha(base))
+                save(stamp, stored)
+            stamps[name] = stored
+        save(marker, stamps)
     print("Both reference files verified", flush=True)
     models = [Path(m) for m in sys.argv[1:]] or [
         Path("models/" + s + ".gguf")
@@ -223,7 +246,7 @@ def main():
                     model,
                     out / f"{model.stem}-{name}.log",
                     "--kl-divergence-base",
-                    out / f"base-{name}.kld",
+                    bases / f"base-{name}.kld",
                     "--kl-divergence",
                 )
                 rows.append(

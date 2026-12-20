@@ -1,0 +1,104 @@
+# Cascade 3 V2 experiments on Snapdragon
+
+**Status: preparation only.** No Snapdragon V2 weights, quality scores or performance results have been produced. [V1](../../README.md) remains available. The goal is to see if the expert format that improved WikiText fidelity on another machine also improves Python predictions without a large cost in CPU inference time.
+
+## Credit and starting point
+
+[Dino Vitale (@cha0tik), December 19 conversion report](https://github.com/randomchaos7800-hub/inference-research/blob/master/gtx1080ti-nvdriver/cascade3-quant-v2-20261219/README.md) tested our published V1 file against his own BF16 logits. He measured WikiText-2 mean KL of 0.0901, close to [our 0.0892](../../QUALITY.md). With the same allocation of precision across the model, he changed the 46 routed expert tensors from Q4_0 to IQ4_NL. Both use 32-weight blocks and a scale for each block. IQ4_NL uses a nonlinear lookup table with finer steps near zero.
+
+His uncalibrated version reached 0.0590 and the calibrated one reached 0.0583. Their ordering is uncertain. His perplexity ratios were 1.0189 and 1.0066 respectively, compared with 1.0076 for our file. Track both metrics. His BF16 conversion and llama.cpp version differed from ours. [His logs](https://github.com/randomchaos7800-hub/inference-research/tree/master/gtx1080ti-nvdriver/cascade3-quant-v2-20261219/logs) cover CPU fidelity on prose. The next question is whether these results transfer to code and interactive use.
+
+## Candidate order
+
+We preserve Dino's V2a and V2b labels. Start with V2b because it can be tested without calibration. V2c and V2d are additional local controls. For every row, the 118 shared quantized tensors remain Q8_0 and 237 small tensors remain FP32.
+
+| Candidate | Routed up | Routed down | Importance matrix | Purpose |
+|---|---|---|---|---|
+| V1 | Q4_0 | Q4_0 | No | Published control |
+| V2b | IQ4_NL | IQ4_NL | No | Isolate nonlinear expert weights |
+| V2a | IQ4_NL | IQ4_NL | Yes | Compare with V2b to isolate calibration |
+| V2c | IQ4_NL | Q5_0 | No | Test whether more bits on down projections help |
+| V2d | Q5_0 | Q5_0 | No | Higher storage control |
+
+A 256-weight format such as Q6_K still fails on 1,856 and 2,688. The Q5_0 controls use 32-weight blocks. The 46 routed tensors contain 29,374,808,064 weights, so one extra bit per routed weight adds about 3.42 GiB. V2c should cost about half that increment.
+
+## Backend audit
+
+Source inspection at [llama.cpp 59b7165](https://github.com/ggml-org/llama.cpp/tree/59b716523f1ba73be12a9f0f51eb4c072b7fa523). No device was probed or benchmarked for this audit.
+
+| Backend | What the pinned source shows | What remains to check |
+|---|---|---|
+| ARM CPU | [NEON dot product and lookup](https://github.com/ggml-org/llama.cpp/blob/59b716523f1ba73be12a9f0f51eb4c072b7fa523/ggml/src/ggml-cpu/arch/arm/quants.c#L4429-L4475) and [4×4 repacking on NEON with dot product](https://github.com/ggml-org/llama.cpp/blob/59b716523f1ba73be12a9f0f51eb4c072b7fa523/ggml/src/ggml-cpu/repack.cpp#L5086-L5097) | Verify actual expert dispatch and measure prompt and generation separately. This selector does not establish an IQ4_NL I8MM or SME fast path. |
+| Adreno OpenCL | [Indexed expert operation](https://github.com/ggml-org/llama.cpp/blob/59b716523f1ba73be12a9f0f51eb4c072b7fa523/ggml/src/ggml-opencl/ggml-opencl.cpp#L13116-L13154) accepts Q4_0 but omits IQ4_NL despite ordinary IQ4_NL kernels. | Check the exact driver and revision later. Keep V1 as a GPU control. Confirm device placement before quoting speeds. |
+| Hexagon | [Indexed matmul type checks](https://github.com/ggml-org/llama.cpp/blob/59b716523f1ba73be12a9f0f51eb4c072b7fa523/ggml/src/ggml-hexagon/htp-kparams.cpp#L1130-L1169) include IQ4_NL with layout and precision constraints. | Require correct arithmetic, native tool calls and placement logs before measuring. |
+
+## Offline preview
+
+Use an independent clone. From its root these two commands need Python 3.11+ only and do not load a model.
+
+```bash
+python3 research/v2/lab.py
+python3 tests/v2.py
+```
+
+## Later execution on the A16
+
+Wait for other GPU, CPU and storage experiments to finish. The lock is local to this checkout and cannot detect unrelated jobs. Use separate build, results and model directories. The commands below are manual. No service or scheduler starts them.
+
+A fresh run needs about 59 GiB for source shards, 59 GiB for BF16, 18 GiB for V2b and 5 GiB for fresh logits, plus the build and working room. Budget 160 GiB free for one fresh candidate or about 225 GiB for all four when V1 already exists elsewhere. Add 18 GiB for a new copy of V1. Check free space first. No step deletes weights.
+
+```bash
+scripts/setup.sh
+lab() { .venv/bin/python research/v2/lab.py "$@"; }
+v1root="$HOME/local-ai/nemotron-cascade-3-snapdragon"
+control="$v1root/models/speed-mixed.gguf"
+lab prepare --execute
+lab build --candidate v2b --execute
+```
+
+The launcher checks the pinned llama.cpp revision. Preparation downloads the pinned source with the repository's verified downloader and records the BF16 SHA-256. Build stages a partial GGUF, compares 401 tensor shapes and tokenizer/architecture metadata with BF16, verifies the expert mapping, then records the command, tensor types and hashes in `results/v2/`. Use the [published mixed file](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/blob/main/cascade-3-Q4_0-experts-Q8_0.gguf) for the control. The filename may differ, but its hash must match.
+
+### Fidelity
+
+```bash
+lab quality --candidate v2b --v1 "$control" --saved "$v1root/results/kld" --execute
+```
+
+The external references are inputs only. Both hashes, headers, corpus hashes, BF16 digest, executable digest and settings must match. A new build path may change the executable hash. If reuse is rejected, inspect the mismatch and run the following to generate both references in this checkout from the local BF16 file. Both models are scored against the same reference in each run.
+
+```bash
+lab quality --candidate v2b --v1 "$control" --execute
+```
+
+Check `results/kld/summary.md` for two rows per model, Python and WikiText-2 test, each with 40 × 255 scored positions. Report mean and p99 KL, PPL ratio and top-token agreement separately by corpus. Run the same checks for every candidate. Avoid inferring practical task success from KL alone.
+
+### CPU and behavior
+
+```bash
+MODEL=models/v2b.gguf benchmarks/run.sh
+lab cpu --candidate v2b --v1 "$control" --execute
+```
+
+The first command runs smoke tests at 8K and 32K and a synthetic throughput check. Save the smoke logs before testing another model because that script reuses output names. The second runs seven shuffled paired rounds with a fresh native CPU server, 12 threads, CPU IDs 6–17, one warm-up and three timed requests per start. Review `results/repeat/` for exclusions, temperature, frequency, peak memory, prompt rate, first token and decode rate. Require five valid pairs and a full 95% paired interval outside ±3% to call a timing change. The earlier b12973 figures used a different binary.
+
+### Optional calibration and controls
+
+Build llama-imatrix in this checkout only after the first comparison. Use a separate, licensed code and prose corpus. Exclude evaluation tasks, exact prompt text, reference answers, evaluation documents and both KL samples. Prefer plain text to template markers unless parsing is verified. Record corpus provenance, hash, expert coverage, runtime and settings. This tests a fresh calibration recipe and will not reproduce Dino's matrix byte for byte.
+
+```bash
+cmake --build build --target llama-imatrix -j 6
+sha256sum models/calibration.txt > results/v2/calibration.sha256
+build/bin/llama-imatrix -m models/v2-bf16.gguf -f models/calibration.txt -o models/v2-imatrix.gguf --chunks 100 -c 512 -b 2048 -ub 512 -ngl 0 -t 6
+lab build --candidate v2a --imatrix models/v2-imatrix.gguf --execute
+lab build --candidate v2c --execute
+lab build --candidate v2d --execute
+```
+
+Run one candidate at a time and change the candidate name in the test commands. For the calibration comparison pair V2a directly against V2b by copying the generated CPU config, changing the first model and name to V2b, and setting the second row's control to that name. Use `benchmarks/repeat.py --require-idle --configs` with that file.
+
+## Agent and long-context evaluation
+
+1. Freeze the [offline replay scenarios and scoring protocol](https://github.com/randomchaos7800-hub/inference-research/tree/master/gtx1080ti-nvdriver/cascade3-quality-20261218) at a recorded commit. Review dependencies and use simulated tools only. Use nine scenarios, two fixed seeds, 24 steps, 8,192 completion tokens per turn, temperature 0.6 and top-p 0.95. Preserve tool-call history. Keep transcripts local. Report completion, malformed calls, loops, tokens, elapsed time and blinded rubric scores separately.
+2. Use held-out documents at 8K, 32K and approximately 100K tokens. Record actual input length with the model tokenizer and allocate room for output. At 100K use a 131,072-token slot initially. Ask the same factual and planted-code questions, with target locations near the start, middle and end. Score the two question types separately.
+3. Compare thinking enabled with a 4,096-token reasoning budget, unrestricted thinking and thinking disabled at the same total 8,192-token cap. Verify that the server actually enforces the budget and separates reasoning. Record first visible text, finish reason, answer rate, truncations and correctness. Keep sampling and prompt identical within each pair. Test alternative sampling separately.
+4. Report failed loads and missing answers. Publish a new experimental download only after checking fidelity, speed, memory and task behavior. Retain V1 and credit the original IQ4_NL experiment.

@@ -1,5 +1,9 @@
 # Snapdragon Cascade 3 release checklist · December 19
 
+## Next experiment
+
+The [V2 research plan](research/v2/README.md) starts with uncalibrated IQ4_NL experts. Scripts and offline tests are prepared. Conversion and measurements are pending. The completed checklist below applies to V1.
+
 ## Release decisions
 
 Completed December 19. Both [public model files](https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/tree/main) passed size, checksum and anonymous range checks. The mixed file is experimental. [Quality](QUALITY.md) and [repeat results](RESULTS.md) document the tradeoffs and failed trials.

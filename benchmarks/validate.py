@@ -26,11 +26,12 @@ def signature(path):
     return shapes, fields
 
 
-ref = signature(Path("models/speed-bf16.gguf"))
-for name in ("cascade-3-Q4_K_M", "speed-q40", "speed-mixed"):
-    shapes, fields = signature(Path("models/" + name + ".gguf"))
-    assert shapes == ref[0]
-    assert fields == ref[1], [
-        k for k in set(fields) | set(ref[1]) if fields.get(k) != ref[1].get(k)
-    ]
-print("All structural checks passed")
+if __name__ == "__main__":
+    ref = signature(Path("models/speed-bf16.gguf"))
+    for name in ("cascade-3-Q4_K_M", "speed-q40", "speed-mixed"):
+        shapes, fields = signature(Path("models/" + name + ".gguf"))
+        assert shapes == ref[0]
+        assert fields == ref[1], [
+            k for k in set(fields) | set(ref[1]) if fields.get(k) != ref[1].get(k)
+        ]
+    print("All structural checks passed")
