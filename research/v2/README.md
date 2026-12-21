@@ -177,3 +177,5 @@ For timing, run llama-bench on cores 0–3 with four threads, 512 batch and micr
 | Generation 16 | 17.352 | 17.132 | −1.26% |
 
 For the first 255 scored positions of the code reference, mean KL was [0.023976 on V1](evidence/v1-code-1.json) and [0.014489 on V2b](evidence/v2b-code-1.json). The stored BF16 distribution used 12 threads and batch 2048. Both comparisons used four threads and batch 512. This is a separate evaluation protocol. The immutable 40-chunk reference remains intact. The pinned reader loads all token IDs before shortening the evaluated chunk count.
+
+See [adaptive expert precision and cache replay](ADAPTIVE.md) for the budgeted allocations and measured trace counts.

@@ -1,0 +1,302 @@
+[
+  {
+    "model": "v1",
+    "capacity": 8,
+    "policy": "static",
+    "hits": 13407,
+    "requests": 68172,
+    "hit_rate": 0.19666431966203132,
+    "loads": 54765,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 8,
+    "policy": "lru",
+    "hits": 25867,
+    "requests": 68172,
+    "hit_rate": 0.3794373056386786,
+    "loads": 42305,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 8,
+    "policy": "predict",
+    "hits": 25967,
+    "requests": 68172,
+    "hit_rate": 0.3809041835357625,
+    "loads": 45665,
+    "prefetches": 3460
+  },
+  {
+    "model": "v1",
+    "capacity": 8,
+    "policy": "retain",
+    "hits": 22079,
+    "requests": 68172,
+    "hit_rate": 0.32387197089714254,
+    "loads": 46093,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 8,
+    "policy": "decay",
+    "hits": 26384,
+    "requests": 68172,
+    "hit_rate": 0.3870210643666021,
+    "loads": 41788,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 16,
+    "policy": "static",
+    "hits": 20699,
+    "requests": 68172,
+    "hit_rate": 0.3036290559173854,
+    "loads": 47473,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 16,
+    "policy": "lru",
+    "hits": 34704,
+    "requests": 68172,
+    "hit_rate": 0.5090653054039782,
+    "loads": 33468,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 16,
+    "policy": "predict",
+    "hits": 34793,
+    "requests": 68172,
+    "hit_rate": 0.5103708267323828,
+    "loads": 35408,
+    "prefetches": 2029
+  },
+  {
+    "model": "v1",
+    "capacity": 16,
+    "policy": "retain",
+    "hits": 30841,
+    "requests": 68172,
+    "hit_rate": 0.45239981223962916,
+    "loads": 37331,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 16,
+    "policy": "decay",
+    "hits": 35512,
+    "requests": 68172,
+    "hit_rate": 0.5209176788124157,
+    "loads": 32660,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 32,
+    "policy": "static",
+    "hits": 31967,
+    "requests": 68172,
+    "hit_rate": 0.4689168573607933,
+    "loads": 36205,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 32,
+    "policy": "lru",
+    "hits": 44944,
+    "requests": 68172,
+    "hit_rate": 0.6592736020653641,
+    "loads": 23228,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 32,
+    "policy": "predict",
+    "hits": 45003,
+    "requests": 68172,
+    "hit_rate": 0.6601390600246435,
+    "loads": 24167,
+    "prefetches": 998
+  },
+  {
+    "model": "v1",
+    "capacity": 32,
+    "policy": "retain",
+    "hits": 41669,
+    "requests": 68172,
+    "hit_rate": 0.6112333509358681,
+    "loads": 26503,
+    "prefetches": 0
+  },
+  {
+    "model": "v1",
+    "capacity": 32,
+    "policy": "decay",
+    "hits": 45113,
+    "requests": 68172,
+    "hit_rate": 0.6617526257114358,
+    "loads": 23059,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 8,
+    "policy": "static",
+    "hits": 13528,
+    "requests": 68172,
+    "hit_rate": 0.19843924191750278,
+    "loads": 54644,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 8,
+    "policy": "lru",
+    "hits": 25870,
+    "requests": 68172,
+    "hit_rate": 0.37948131197559115,
+    "loads": 42302,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 8,
+    "policy": "predict",
+    "hits": 25944,
+    "requests": 68172,
+    "hit_rate": 0.3805668016194332,
+    "loads": 45694,
+    "prefetches": 3466
+  },
+  {
+    "model": "v2b",
+    "capacity": 8,
+    "policy": "retain",
+    "hits": 21997,
+    "requests": 68172,
+    "hit_rate": 0.3226691310215338,
+    "loads": 46175,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 8,
+    "policy": "decay",
+    "hits": 26385,
+    "requests": 68172,
+    "hit_rate": 0.38703573314557294,
+    "loads": 41787,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 16,
+    "policy": "static",
+    "hits": 20952,
+    "requests": 68172,
+    "hit_rate": 0.30734025699700757,
+    "loads": 47220,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 16,
+    "policy": "lru",
+    "hits": 34745,
+    "requests": 68172,
+    "hit_rate": 0.5096667253417826,
+    "loads": 33427,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 16,
+    "policy": "predict",
+    "hits": 34843,
+    "requests": 68172,
+    "hit_rate": 0.5111042656809247,
+    "loads": 35365,
+    "prefetches": 2036
+  },
+  {
+    "model": "v2b",
+    "capacity": 16,
+    "policy": "retain",
+    "hits": 30889,
+    "requests": 68172,
+    "hit_rate": 0.4531039136302294,
+    "loads": 37283,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 16,
+    "policy": "decay",
+    "hits": 35678,
+    "requests": 68172,
+    "hit_rate": 0.5233526961215749,
+    "loads": 32494,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 32,
+    "policy": "static",
+    "hits": 31913,
+    "requests": 68172,
+    "hit_rate": 0.468124743296368,
+    "loads": 36259,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 32,
+    "policy": "lru",
+    "hits": 45078,
+    "requests": 68172,
+    "hit_rate": 0.6612392184474565,
+    "loads": 23094,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 32,
+    "policy": "predict",
+    "hits": 45132,
+    "requests": 68172,
+    "hit_rate": 0.6620313325118817,
+    "loads": 24039,
+    "prefetches": 999
+  },
+  {
+    "model": "v2b",
+    "capacity": 32,
+    "policy": "retain",
+    "hits": 41799,
+    "requests": 68172,
+    "hit_rate": 0.6131402922020771,
+    "loads": 26373,
+    "prefetches": 0
+  },
+  {
+    "model": "v2b",
+    "capacity": 32,
+    "policy": "decay",
+    "hits": 45245,
+    "requests": 68172,
+    "hit_rate": 0.6636889045355865,
+    "loads": 22927,
+    "prefetches": 0
+  }
+]
