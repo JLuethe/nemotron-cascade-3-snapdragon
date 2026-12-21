@@ -13,6 +13,9 @@ static void check(bool b){ if(!b) std::abort(); }
 static double now(){return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();}
 int main(int argc,char **argv){
     check(argc==2);
+    const char *path = std::getenv("CASCADE_TOKEN_FILE");
+    FILE *capture = path ? std::fopen(path, "wx") : nullptr;
+    check(!path || capture);
     llama_backend_init();
     auto mp=llama_model_default_params();
     mp.n_gpu_layers=0;
@@ -37,6 +40,11 @@ int main(int argc,char **argv){
         llama_token ids[256];
         int n=llama_tokenize(v,input.data(),input.size(),ids,256,true,false);
         check(n>=2 && n<=256);
+        if(capture){
+            std::fprintf(capture,"input %d %d",i,n);
+            for(int j=0;j<n;j++) std::fprintf(capture," %d",ids[j]);
+            std::fputc('\n',capture);
+        }
         llama_memory_clear(llama_get_memory(ctx),true);
         llama_batch_ext_clear(b);
         for(llama_pos j=0;j<n;j++){
@@ -57,10 +65,11 @@ int main(int argc,char **argv){
         } else {
             auto p=llama_get_logits_ith(ctx,n-1); check(p);
             std::vector<llama_token> tokens;
+            llama_token eog = -1;
             double start=now();
             for(llama_pos j=n;j<n+16;j++){
                 auto t=llama_token(std::max_element(p,p+width)-p);
-                if(llama_vocab_is_eog(v,t)) break;
+                if(llama_vocab_is_eog(v,t)){ eog=t; break; }
                 tokens.push_back(t); llama_batch_ext_clear(b);
                 auto k=llama_batch_ext_add_token(b,0,t);
                 check(k>=0 && llama_batch_ext_set_pos(b,k,&j) && llama_batch_ext_set_output_logits(b,k,true));
@@ -68,11 +77,20 @@ int main(int argc,char **argv){
                 p=llama_get_logits_ith(ctx,0); check(p);
             }
             double elapsed=now()-start;
+            if(capture){
+                std::fprintf(capture,"generated %d %zu %d",i-4,tokens.size(),eog);
+                for(auto t:tokens) std::fprintf(capture," %d",t);
+                std::fputc('\n',capture);
+            }
             char text[4096]={};
             check(!tokens.empty() && llama_detokenize(v,tokens.data(),tokens.size(),text,sizeof(text)-1,true,false)>=0);
             printf("answer %d %zu %.6f %s\n",i-4,tokens.size(),elapsed,std::string(text).substr(0,std::string(text).find('\n')).c_str());
         }
         fflush(stdout);
+    }
+    if(capture){
+        check(!std::ferror(capture));
+        check(std::fclose(capture)==0);
     }
     rusage stats{}; check(!getrusage(RUSAGE_SELF,&stats));
     printf("rss %ld faults %ld\n",stats.ru_maxrss,stats.ru_majflt);

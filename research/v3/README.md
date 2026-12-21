@@ -29,3 +29,19 @@ The isolated single-context CPU module copies only layer 47 into 16 slots per pr
 From the research checkout set H to the HexEngine lab and V1 to the original b12973 Cascade checkout with build/bin. Use the V2 inputs, NumPy, gguf-py and zstd. Create results/v3. Run capture.sh build 0 then capture.sh 1 through 7 with bash. Run traces.py, rank.py, cache.py, layout.py and build.py in this directory from the repository root under H/scripts/guard.py with external power and adequate disk headroom. Use bash research/v3/eval.sh build v3 v2b v1 v2a followed by bash research/v3/bank-test.sh and python3 research/v3/summary.py. Use a fresh output directory for new trials. Never replace an existing GGUF.
 
 [Live mixed-precision dispatch and recovery check](MIXED.md)
+
+## Exact answer regression checks
+
+The earlier evaluator kept the first displayed line and token count. Both archived V2a runs produced the same four first lines and the same four reported NLL sums across 383 predictions. The 64 historical generated IDs cannot be inferred from those lines.
+
+With a newly built evaluator set CASCADE_TOKEN_FILE to a fresh private path to save all eight input sequences and four generated sequences. Each generated record contains question index, emitted count, the early end token (−1 at the length limit) and emitted IDs. Writes occur outside the decode timer. A failed or interrupted capture must be discarded from comparisons. Do not publish these files because input tokens encode the source text.
+
+The [CPU fixture](token-check.sh) creates an isolated executable and two independent cases with the same model and executable hashes, pinned b12973 tree, two workers on cores 0–1 and utilization cap 380. It requires the four local validation passages, H and V1 as above, M pointing to the retained small Llama control and a fresh private output directory. From the repository root run the following commands.
+
+```bash
+bash research/v3/token-check.sh "$D"
+bash "$H/scripts/isolated-run.sh" "$D/negative" 2 1 30 taskset -c 0 uclampset -m 0 -M 380 \
+  python3 research/v3/check-token-capture.py "$D"
+```
+
+On December 21 both control runs produced matching input IDs and 64/64 matching decisions. Peak 45.1°C. The two private captures had SHA-256 e54f6d5186de713e189d9cc50bcbe6ae8f51435a37fe53ce173fa58ed5a27e99. The checker rejected a truncated capture, unsuccessful exit, changed identity, altered prompt and a last-token change with unchanged displayed answer. These results validate the fixture only. A future Cascade comparison needs new full captures under the same build, linked libraries and CPU settings. No full Cascade model ran in this fixture.
