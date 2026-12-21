@@ -27,3 +27,5 @@ The isolated single-context CPU module copies only layer 47 into 16 slots per pr
 ## Reproduction
 
 From the research checkout set H to the HexEngine lab and V1 to the original b12973 Cascade checkout with build/bin. Use the V2 inputs, NumPy, gguf-py and zstd. Create results/v3. Run capture.sh build 0 then capture.sh 1 through 7 with bash. Run traces.py, rank.py, cache.py, layout.py and build.py in this directory from the repository root under H/scripts/guard.py with external power and adequate disk headroom. Use bash research/v3/eval.sh build v3 v2b v1 v2a followed by bash research/v3/bank-test.sh and python3 research/v3/summary.py. Use a fresh output directory for new trials. Never replace an existing GGUF.
+
+[Live mixed-precision dispatch and recovery check](MIXED.md)

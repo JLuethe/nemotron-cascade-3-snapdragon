@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "predictions": 383,
+    "nll": 1134.507042682,
+    "ppl": 19.339688441793633,
+    "correct": 4,
+    "answers": [
+      "180",
+      "45",
+      "6",
+      "84"
+    ],
+    "decode_tokens": 64,
+    "seconds": 6.601724,
+    "tok_s": 9.694437392414466,
+    "rss_kib": 18315664,
+    "major_faults": 1096,
+    "peak": 49.8,
+    "loss_by_case": [
+      3.1665446660109886,
+      2.381090625465909,
+      2.873401103018519,
+      3.400918582375
+    ]
+  },
+  "q5_routes": 7920,
+  "unmodified_routes": 148572,
+  "sha256": "9a931f1abda1b447fad112ed19f46976418933629c3967d7839ad7ece3411d2a",
+  "overlay_bytes": 459604992,
+  "extra_active_bytes": 83564544
+}
