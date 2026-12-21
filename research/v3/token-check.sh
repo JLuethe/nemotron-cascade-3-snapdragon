@@ -16,7 +16,7 @@ run build c++ -O2 -Wall -Wextra -std=c++17 -I"$V1/llama.cpp/include" -I"$V1/llam
     research/v3/eval.cpp -L"$b" -Wl,-rpath,"$b" -lllama -lggml-base -lggml -o "$d/eval"
 for case in first second; do
     run "$case" env -i PATH=/usr/bin LC_ALL=C LD_LIBRARY_PATH="$b" CASCADE_TOKEN_FILE="$d/$case/tokens" \
-        bash -ec 'sha256sum "$1" "$2" > "$3/identity"; exec "$1" "$2"' _ "$d/eval" "$m" "$d/$case"
+        bash -ec 'sha256sum "$1" "$2" "$LD_LIBRARY_PATH"/lib{llama,ggml,ggml-base,ggml-cpu}.so > "$3/identity"; exec "$1" "$2"' _ "$d/eval" "$m" "$d/$case"
 done
 run compare python3 research/v3/token-check.py "$d/first" "$d/second"
 cat "$d/compare/out"

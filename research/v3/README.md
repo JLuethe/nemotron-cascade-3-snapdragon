@@ -45,3 +45,9 @@ bash "$H/scripts/isolated-run.sh" "$D/negative" 2 1 30 taskset -c 0 uclampset -m
 ```
 
 On December 21 both control runs produced matching input IDs and 64/64 matching decisions. Peak 45.1°C. The two private captures had SHA-256 e54f6d5186de713e189d9cc50bcbe6ae8f51435a37fe53ce173fa58ed5a27e99. The checker rejected a truncated capture, unsuccessful exit, changed identity, altered prompt and a last-token change with unchanged displayed answer. These results validate the fixture only. A future Cascade comparison needs new full captures under the same build, linked libraries and CPU settings. No full Cascade model ran in this fixture.
+
+### Pair identity and stopping decisions
+
+The checker now reads the isolated runner's command record. It compares the CPU placement, utilization clamp, environment before the token-file argument and the evaluator wrapper. The private file destinations can differ. New runs hash the four local llama.cpp and GGML libraries alongside the executable and model. This fingerprints the files in LD_LIBRARY_PATH, without attesting to the loader's actual mappings. The original wrapper is accepted only against another original capture with two hashes.
+
+The checker preserves the difference between an emitted ID and an early end decision with that same ID. Offline replay of the two existing small Llama controls retained 64/64 matching decisions. Nine malformed or incompatible pairs were rejected, including an altered clamp, a changed final emission into a stop, and missing or different library fingerprints. The six-hash cases used synthetic metadata. Peak 37.0°C. No new model run occurred and these controls cannot recover V2a's missing historical IDs.
