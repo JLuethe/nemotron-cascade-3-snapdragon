@@ -1,5 +1,7 @@
 # Cascade 3 V2 experiments on Snapdragon
 
+**[Calibrated V2a results](CALIBRATED.md)** Python mean KL improved 20.4% versus V2b. WikiText stopped at 18 of 40 chunks.
+
 **[Full paired evaluation](DECISION.md)** V2b reduced mean KL on prose by 35.1% at the same file size. The code comparison was effectively tied. Keep V1 for general use.
 
 **Status** V2b passed build and tensor checks on the X2. The activation study is complete. [V1](../../README.md) remains available. The goal is to see if the expert format that improved WikiText fidelity on another machine also improves Python predictions without a large cost in CPU inference time.

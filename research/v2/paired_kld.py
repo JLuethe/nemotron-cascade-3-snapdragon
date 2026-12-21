@@ -13,7 +13,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('base',type=Path,help='V1 results/kld')
     p.add_argument('v1',type=Path)
-    p.add_argument('model',choices=['v1','v2b'])
+    p.add_argument('model',choices=['v1','v2b','v2a'])
     p.add_argument('corpus',choices=['code','wiki'])
     p.add_argument('--chunks',type=int,choices=[1,2,4,40],default=1)
     a=p.parse_args()
@@ -21,6 +21,9 @@ def main():
     os.environ.update(CPUS='0-3',THREADS='4')
     stamp=json.loads((OUT/'v2b.json').read_text())
     model=a.v1 if a.model=='v1' else Path('models/v2b.gguf')
+    if a.model=='v2a':
+        stamp=json.loads((OUT/'v2a.json').read_text())
+        model=Path((OUT/'calibrated/location').read_text().strip())
     expected=V1_SHA if a.model=='v1' else stamp['sha256']
     key=f'{a.model}-{a.corpus}-{a.chunks}'
     log=OUT/(key+'.log')

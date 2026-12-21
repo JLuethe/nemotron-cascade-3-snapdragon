@@ -1,0 +1,320 @@
+{
+  "matrix": "63709ca6b38960b9331a8bfc2cc9d41e8e652a022ef90bf42db01482075938c1",
+  "command": [
+    "build/bin/llama-quantize",
+    "--imatrix",
+    "results/v2/calibrated/importance.gguf",
+    "--tensor-type",
+    "ffn_up_exps=iq4_nl",
+    "--tensor-type",
+    "ffn_down_exps=iq4_nl",
+    "--tensor-type",
+    "ssm_(in|out)=q8_0",
+    "--tensor-type",
+    "attn_(q|k|v|output)=q8_0",
+    "--tensor-type",
+    "ffn_(up|down)_shexp=q8_0",
+    "--output-tensor-type",
+    "q8_0",
+    "--token-embedding-type",
+    "q8_0",
+    "models/v2-bf16.gguf",
+    "v2a.gguf",
+    "IQ4_NL",
+    "4"
+  ],
+  "pin": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+  "reference": "b7cb9bedbbb8cd809f2371948371f67568b07ea9b112c761bb2860b5502c130f",
+  "bytes": 18898091648,
+  "sha256": "2139de5522a37f2fec7483b4421e5bfd72707341dc7ba80e45763ec3616d9ed2",
+  "build_peak": 71.4,
+  "missing_entries": [
+    "output.weight",
+    "token_embd.weight"
+  ],
+  "expert_tensors": 46,
+  "wiki": {
+    "status": "partial, thermal stop",
+    "completed_chunks": 18,
+    "scored": 4590,
+    "peak": 75.2,
+    "v2a": {
+      "ppl": 10.1077,
+      "mean": 0.05586,
+      "top": 89.891
+    },
+    "v2b": {
+      "ppl": 10.3073,
+      "mean": 0.05286,
+      "top": 90.261
+    },
+    "cumulative_v2a": [
+      {
+        "ppl": 5.5933,
+        "mean": 0.0363,
+        "top": 93.725
+      },
+      {
+        "ppl": 8.7373,
+        "mean": 0.06831,
+        "top": 89.804
+      },
+      {
+        "ppl": 7.5488,
+        "mean": 0.08538,
+        "top": 89.281
+      },
+      {
+        "ppl": 7.8481,
+        "mean": 0.07049,
+        "top": 90.0
+      },
+      {
+        "ppl": 8.1205,
+        "mean": 0.06288,
+        "top": 90.353
+      },
+      {
+        "ppl": 8.9539,
+        "mean": 0.06174,
+        "top": 90.0
+      },
+      {
+        "ppl": 9.5262,
+        "mean": 0.0624,
+        "top": 89.636
+      },
+      {
+        "ppl": 9.628,
+        "mean": 0.06738,
+        "top": 89.51
+      },
+      {
+        "ppl": 10.2501,
+        "mean": 0.06449,
+        "top": 89.368
+      },
+      {
+        "ppl": 10.7228,
+        "mean": 0.06716,
+        "top": 88.706
+      },
+      {
+        "ppl": 10.7338,
+        "mean": 0.06254,
+        "top": 89.305
+      },
+      {
+        "ppl": 10.7839,
+        "mean": 0.06306,
+        "top": 89.314
+      },
+      {
+        "ppl": 10.9585,
+        "mean": 0.06265,
+        "top": 89.11
+      },
+      {
+        "ppl": 10.8272,
+        "mean": 0.0611,
+        "top": 89.216
+      },
+      {
+        "ppl": 10.5888,
+        "mean": 0.05967,
+        "top": 89.386
+      },
+      {
+        "ppl": 10.7416,
+        "mean": 0.05933,
+        "top": 89.387
+      },
+      {
+        "ppl": 10.0599,
+        "mean": 0.05754,
+        "top": 89.527
+      },
+      {
+        "ppl": 10.1077,
+        "mean": 0.05586,
+        "top": 89.891
+      }
+    ],
+    "cumulative_v2b": [
+      {
+        "ppl": 5.5675,
+        "mean": 0.03215,
+        "top": 95.294
+      },
+      {
+        "ppl": 9.1418,
+        "mean": 0.0749,
+        "top": 91.569
+      },
+      {
+        "ppl": 7.777,
+        "mean": 0.07944,
+        "top": 90.196
+      },
+      {
+        "ppl": 8.1023,
+        "mean": 0.0738,
+        "top": 90.196
+      },
+      {
+        "ppl": 8.3834,
+        "mean": 0.07361,
+        "top": 89.49
+      },
+      {
+        "ppl": 9.204,
+        "mean": 0.06687,
+        "top": 89.281
+      },
+      {
+        "ppl": 9.8068,
+        "mean": 0.06372,
+        "top": 89.244
+      },
+      {
+        "ppl": 9.8534,
+        "mean": 0.06891,
+        "top": 88.873
+      },
+      {
+        "ppl": 10.5267,
+        "mean": 0.06371,
+        "top": 89.063
+      },
+      {
+        "ppl": 11.0354,
+        "mean": 0.06107,
+        "top": 89.098
+      },
+      {
+        "ppl": 11.0264,
+        "mean": 0.05829,
+        "top": 89.59
+      },
+      {
+        "ppl": 11.0843,
+        "mean": 0.05723,
+        "top": 89.608
+      },
+      {
+        "ppl": 11.2443,
+        "mean": 0.05578,
+        "top": 89.804
+      },
+      {
+        "ppl": 11.1116,
+        "mean": 0.05603,
+        "top": 89.72
+      },
+      {
+        "ppl": 10.8095,
+        "mean": 0.05688,
+        "top": 89.621
+      },
+      {
+        "ppl": 10.9638,
+        "mean": 0.05525,
+        "top": 89.853
+      },
+      {
+        "ppl": 10.2734,
+        "mean": 0.05363,
+        "top": 89.988
+      },
+      {
+        "ppl": 10.3073,
+        "mean": 0.05286,
+        "top": 90.261
+      }
+    ]
+  },
+  "code": {
+    "scored": 10200,
+    "peak": 65.5,
+    "v2a": {
+      "ppl": 3.057375,
+      "ppl_unc": 0.066985,
+      "base": 3.053817,
+      "base_unc": 0.066819,
+      "ratio": 1.001165,
+      "ratio_unc": 0.00264,
+      "mean": 0.024138,
+      "mean_unc": 0.001015,
+      "p99": 0.285314,
+      "max": 4.642045,
+      "rms": 5.31,
+      "rms_unc": 0.214,
+      "top": 95.373,
+      "top_unc": 0.208
+    },
+    "v2b": {
+      "ppl": 3.069527,
+      "ppl_unc": 0.06739,
+      "base": 3.053817,
+      "base_unc": 0.066819,
+      "ratio": 1.005145,
+      "ratio_unc": 0.002999,
+      "mean": 0.030337,
+      "mean_unc": 0.002121,
+      "p99": 0.329937,
+      "max": 18.229321,
+      "rms": 5.534,
+      "rms_unc": 0.218,
+      "top": 95.147,
+      "top_unc": 0.213
+    },
+    "kl_groups": [
+      {
+        "end": 5,
+        "delta": -0.00918,
+        "rounding_bound": 1e-05
+      },
+      {
+        "end": 10,
+        "delta": 0.00162,
+        "rounding_bound": 3e-05
+      },
+      {
+        "end": 15,
+        "delta": -0.00231,
+        "rounding_bound": 5e-05
+      },
+      {
+        "end": 20,
+        "delta": -0.01625,
+        "rounding_bound": 7e-05
+      },
+      {
+        "end": 25,
+        "delta": -0.00518,
+        "rounding_bound": 9e-05
+      },
+      {
+        "end": 30,
+        "delta": -0.00236,
+        "rounding_bound": 0.00011
+      },
+      {
+        "end": 35,
+        "delta": -0.01093,
+        "rounding_bound": 0.00013
+      },
+      {
+        "end": 40,
+        "delta": -0.00501,
+        "rounding_bound": 0.00015
+      }
+    ],
+    "difference": {
+      "mean": -0.006199,
+      "ppl": -0.01215199999999994,
+      "top": 0.2259999999999991,
+      "p99": -0.04462299999999997
+    }
+  }
+}

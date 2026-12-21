@@ -6,7 +6,7 @@ Keep V1 as the general CPU default. V2b is a same-size alternative worth evaluat
 |---|---|---|
 | V1, Q4_0 | Complete control in both corpora | Retain for general use |
 | V2b, IQ4_NL | Full paired KL, eight short documents and four-core timings | Keep as an opt-in research candidate |
-| V2a, calibrated IQ4_NL | No model tested. Diagnostic missed 502 layer–expert pairs | Expand calibration before building |
+| V2a, calibrated IQ4_NL | [Built and tested on Python and partial WikiText](CALIBRATED.md) | Retain as a Python research candidate |
 | V2c, IQ4_NL up and Q5_0 down | Slice errors only, no complete model | Revisit when at least 40 GiB is free for a separate build |
 
 ## Matched BF16 comparisons
