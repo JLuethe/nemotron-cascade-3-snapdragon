@@ -53,3 +53,11 @@ OPENBLAS_NUM_THREADS=1 bash "$O/probe-guard.sh" taskset -c 0 "$V1/.venv/bin/pyth
 test "$(wc -l <results/v4/calibration.tmp)" = 537 && cp results/v4/calibration.tmp research/v4/calibration.csv
 python3 research/v4/calibration-report.py
 ```
+
+## Budget and loss stability
+
+The previous evaluation already produced a private V4 using V2b and mixed expert weights. To screen a new allocation, run `python3 research/v4/budget.py` from the project root under the lab guard. It enumerates all subsets of the four measured candidates under caps from zero through four promotions at 623,616 bytes each. The score is a sum of single-slot NLL deltas. No joint inference is implied.
+
+The [calibration history exclusions](budget.csv) fit each policy on three of four histories and record the additive prediction on the omitted one. With a two-slot cap, minimizing total training loss gave −0.722 summed NLL across folds. Minimizing worst training-history loss gave +0.612. Even the total-loss rule regressed by +0.612 on history 0. The original shortlist used all calibration histories. These folds measure instability within that shortlist and cannot serve as independent validation. Layer 47 expert 119 appears twice, in slots 84 (up) and 70 (down). Interactions between those two promotions are especially important to measure.
+
+The independent single-slot evaluator freezes the original list and runs each perturbation against unmodified V2b on histories 4–7. It requires the original probe library in results/v4/probe and matching mixed payload in results/v3/mixed. Run `bash research/v4/heldout.sh FRESH_ABSOLUTE_DIRECTORY` under the same lab environment after resolving memory pressure. The initial build passed, but system memory PSI reached 11.6% before the first loss record, so the guard stopped the process at a sampled peak of 48.2°C. There were no OOM kills. No automatic retry or new held-out result. The earlier 19.333 perplexity measures the combined configuration only.

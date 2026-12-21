@@ -1,5 +1,5 @@
 """Select two candidates on each side using only the four calibration histories."""
-import csv,json
+import csv,json,sys
 from pathlib import Path
 from collections import defaultdict
 from operator import itemgetter
@@ -25,4 +25,12 @@ src=src[:src.index('    const char *questions')]+'''
         }
     }
 '''+src[src.index('    llama_batch_ext_free'):]
-Path('results/v4/loss.cpp').write_text(src)
+if len(sys.argv)==1:
+    Path('results/v4/loss.cpp').write_text(src)
+elif len(sys.argv)==2:
+    if top!=[22,84,91,70] or src.count('for(int i=0;i<4;i++)')!=1 or src.count('if(i<4)')!=1:
+        raise ValueError('unexpected shortlist or probe')
+    with Path(sys.argv[1]).open('x') as f:
+        f.write(src.replace('for(int i=0;i<4;i++)','for(int i=4;i<8;i++)').replace('if(i<4)','if(i>=4)'))
+else:
+    raise ValueError('expected optional held-out probe destination')
