@@ -34,3 +34,22 @@ Use the V1 Python environment to run research/v4/predict.py with the same eight 
 Consecutive tokens shared 1.91 of six experts per layer on average. Numeric IDs across layers have different weights, so overlapping layer IDs do not imply memory reuse. The score cutoff still wastes most predictions. Avoid whole-expert prefetch.
 
 A simulated greedy layout paired experts often selected together. Fully selected pairs rose from 1,076 in native order to 4,329. This measures potential locality only. No model was reordered or timed. A more selective strategy could schedule the most likely worker first and measure stall events with and without bounded cache-line reads.
+
+## V2a calibration ablation
+
+The [paired replay](calibration.csv) decodes the actual IQ4_NL blocks from V2a and V2b, with a BF16 weight reference. The same 32 odd sampled rows per expert projection, routes and activations are used in both cases. The subset covers 134 V3 candidates, so results cannot be extrapolated to all experts. Positive percentages indicate higher summed squared error for V2a relative to V2b.
+
+| Projection | Candidates | Weight error | Output error | Output error by held-out history |
+|---|---:|---:|---:|---|
+| Up |95|−0.97%|−13.99%|−14.42%, −12.66%, −17.70%, −10.98%|
+| Down |39|+17.40%|−5.79%|−4.21%, −17.78%, −5.42%, −4.60%|
+
+The calibrated down matrices moved further from the BF16 weights on average yet produced closer outputs for these activations. This supports activation-aware screening. It does not prove which matrices caused V2a's lower full-model perplexity. The selection rule still needs validation with actual language-model loss.
+
+With the original volatile V2a and V3 captures present, run the following. Peak 48.0°C.
+
+```sh
+OPENBLAS_NUM_THREADS=1 bash "$O/probe-guard.sh" taskset -c 0 "$V1/.venv/bin/python" research/v4/calibration.py >results/v4/calibration.tmp
+test "$(wc -l <results/v4/calibration.tmp)" = 537 && cp results/v4/calibration.tmp research/v4/calibration.csv
+python3 research/v4/calibration-report.py
+```
