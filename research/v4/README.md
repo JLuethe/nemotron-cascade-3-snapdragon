@@ -21,3 +21,16 @@ The private two-file model needs its matching CPU module and CASCADE_MIXED=1. Ne
 On histories 4–7, 383 predictions with the [V3 protocol](../v3/README.md), V4 scored **19.333 perplexity**. Earlier controls scored V1 18.889, V2a 18.827, V2b 19.276, V3 19.227 and V3 adaptive 19.340. This fails the 18.8 target and regresses against the parent. Keep calibrated V2a. A matched calibration ablation on more text would help distinguish importance weighting from other build differences.
 
 V4 produced four correct short answers at 9.92 tokens/s over 64 timed tokens on cores 0–1, 18,289,720 KiB peak RSS, 929 major faults and 277 mixed dispatches. This single run cannot establish a speed gain. Sampled peaks reached 55.4°C during selection and 52.7°C in evaluation.
+
+## Predicting requests without copying expert weights
+
+Use the V1 Python environment to run research/v4/predict.py with the same eight V3 histories. The [counts](predictions.json) are teacher-forced replay. Histories 0–3 fit six-to-one predictions per destination layer using conditional counts shrunk toward marginal selection rates with eight pseudo-observations. Evaluate on histories 4–7 without online updates.
+
+| Prediction | Observations | Most frequent expert hit | Conditional hit | Hits after score ≥0.2 |
+|---|---:|---:|---:|---:|
+| Same layer at next token | 8,809 | 2,056 | 2,992 | 2,947 / 8,322 |
+| Next routed layer at same token | 8,514 | 2,030 | 3,075 | 3,056 / 8,316 |
+
+Consecutive tokens shared 1.91 of six experts per layer on average. Numeric IDs across layers have different weights, so overlapping layer IDs do not imply memory reuse. The score cutoff still wastes most predictions. Avoid whole-expert prefetch.
+
+A simulated greedy layout paired experts often selected together. Fully selected pairs rose from 1,076 in native order to 4,329. This measures potential locality only. No model was reordered or timed. A more selective strategy could schedule the most likely worker first and measure stall events with and without bounded cache-line reads.

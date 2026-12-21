@@ -1,0 +1,20 @@
+{
+  "same_layer_next_token": {
+    "observations": 8809,
+    "common_ids": 16797,
+    "prior_hits": 2056,
+    "hits": 2992,
+    "issued": 8322,
+    "confident_hits": 2947,
+    "native_pairs": 1076,
+    "paired_pairs": 4329
+  },
+  "next_routed_layer_same_token": {
+    "observations": 8514,
+    "common_ids": 2299,
+    "prior_hits": 2030,
+    "hits": 3075,
+    "issued": 8316,
+    "confident_hits": 3056
+  }
+}
