@@ -1,0 +1,200 @@
+{
+  "tensors": [
+    "blk.47.ffn_up_exps.weight",
+    "blk.49.ffn_up_exps.weight",
+    "blk.45.ffn_up_exps.weight",
+    "blk.40.ffn_up_exps.weight",
+    "blk.49.ffn_down_exps.weight",
+    "blk.43.ffn_up_exps.weight",
+    "blk.51.ffn_up_exps.weight",
+    "blk.51.ffn_down_exps.weight",
+    "blk.38.ffn_up_exps.weight",
+    "blk.47.ffn_down_exps.weight",
+    "blk.36.ffn_up_exps.weight",
+    "blk.45.ffn_down_exps.weight",
+    "blk.43.ffn_down_exps.weight",
+    "blk.34.ffn_up_exps.weight",
+    "blk.40.ffn_down_exps.weight",
+    "blk.31.ffn_up_exps.weight",
+    "blk.29.ffn_up_exps.weight",
+    "blk.27.ffn_up_exps.weight",
+    "blk.38.ffn_down_exps.weight",
+    "blk.24.ffn_up_exps.weight",
+    "blk.36.ffn_down_exps.weight",
+    "blk.34.ffn_down_exps.weight",
+    "blk.20.ffn_up_exps.weight",
+    "blk.22.ffn_up_exps.weight",
+    "blk.15.ffn_up_exps.weight",
+    "blk.13.ffn_up_exps.weight",
+    "blk.17.ffn_up_exps.weight",
+    "blk.31.ffn_down_exps.weight",
+    "blk.10.ffn_up_exps.weight",
+    "blk.29.ffn_down_exps.weight",
+    "blk.8.ffn_up_exps.weight",
+    "blk.27.ffn_down_exps.weight",
+    "blk.6.ffn_up_exps.weight",
+    "blk.24.ffn_down_exps.weight",
+    "blk.22.ffn_down_exps.weight",
+    "blk.20.ffn_down_exps.weight",
+    "blk.3.ffn_up_exps.weight",
+    "blk.17.ffn_down_exps.weight",
+    "blk.1.ffn_up_exps.weight",
+    "blk.15.ffn_down_exps.weight",
+    "blk.13.ffn_down_exps.weight",
+    "blk.10.ffn_down_exps.weight",
+    "blk.8.ffn_down_exps.weight",
+    "blk.6.ffn_down_exps.weight",
+    "blk.3.ffn_down_exps.weight",
+    "blk.1.ffn_down_exps.weight"
+  ],
+  "coverage": [
+    5630,
+    5642
+  ],
+  "budgets": [
+    {
+      "mib": 0,
+      "mode": "expert",
+      "extra": 0,
+      "promoted": 0,
+      "train": 1.0,
+      "held": 1.0
+    },
+    {
+      "mib": 0,
+      "mode": "tensor",
+      "extra": 0,
+      "promoted": 0,
+      "train": 1.0,
+      "held": 1.0
+    },
+    {
+      "mib": 80,
+      "mode": "expert",
+      "extra": 83564544,
+      "promoted": 134,
+      "train": 0.761002084057644,
+      "held": 0.8900379564661445
+    },
+    {
+      "mib": 80,
+      "mode": "tensor",
+      "extra": 79822848,
+      "promoted": 128,
+      "train": 0.9446291623730653,
+      "held": 0.9427899536979926
+    },
+    {
+      "mib": 160,
+      "mode": "expert",
+      "extra": 167752704,
+      "promoted": 269,
+      "train": 0.6660685751604886,
+      "held": 0.8099283588580459
+    },
+    {
+      "mib": 160,
+      "mode": "tensor",
+      "extra": 159645696,
+      "promoted": 256,
+      "train": 0.8896593584619028,
+      "held": 0.8861744432101851
+    },
+    {
+      "mib": 320,
+      "mode": "expert",
+      "extra": 335505408,
+      "promoted": 538,
+      "train": 0.5493619255281554,
+      "held": 0.7028347927171172
+    },
+    {
+      "mib": 320,
+      "mode": "tensor",
+      "extra": 319291392,
+      "promoted": 512,
+      "train": 0.7841170283196556,
+      "held": 0.7729929412334093
+    },
+    {
+      "mib": 438,
+      "mode": "expert",
+      "extra": 458981376,
+      "promoted": 736,
+      "train": 0.49340974432377604,
+      "held": 0.6444164032359069
+    },
+    {
+      "mib": 438,
+      "mode": "tensor",
+      "extra": 399114240,
+      "promoted": 640,
+      "train": 0.73283907214387,
+      "held": 0.7405266100073244
+    },
+    {
+      "mib": 768,
+      "mode": "expert",
+      "extra": 805088256,
+      "promoted": 1291,
+      "train": 0.3952604741273023,
+      "held": 0.5162078682288607
+    },
+    {
+      "mib": 768,
+      "mode": "tensor",
+      "extra": 798228480,
+      "promoted": 1280,
+      "train": 0.525314142025922,
+      "held": 0.5433151507064924
+    },
+    {
+      "mib": 1536,
+      "mode": "expert",
+      "extra": 1610176512,
+      "promoted": 2582,
+      "train": 0.31325939260670543,
+      "held": 0.378713624568076
+    },
+    {
+      "mib": 1536,
+      "mode": "tensor",
+      "extra": 1596456960,
+      "promoted": 2560,
+      "train": 0.3554495210176279,
+      "held": 0.3601606636671083
+    },
+    {
+      "mib": 1536,
+      "mode": "padded_K",
+      "extra": 1610026368,
+      "promoted": 265,
+      "train": 0.4608998451194602,
+      "held": 0.6242948450684955
+    },
+    {
+      "mib": 2048,
+      "mode": "expert",
+      "extra": 2147109888,
+      "promoted": 3443,
+      "train": 0.29999070554714674,
+      "held": 0.3398873484400432
+    },
+    {
+      "mib": 2048,
+      "mode": "tensor",
+      "extra": 2075394048,
+      "promoted": 3328,
+      "train": 0.31856401817155383,
+      "held": 0.3216714442443302
+    },
+    {
+      "mib": 2048,
+      "mode": "padded_K",
+      "extra": 2147314944,
+      "promoted": 659,
+      "train": 0.2905430295773855,
+      "held": 0.4560950951206729
+    }
+  ]
+}

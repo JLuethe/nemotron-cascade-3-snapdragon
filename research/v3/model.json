@@ -1,0 +1,6 @@
+{
+  "tensor": "blk.47.ffn_up_exps.weight",
+  "bytes": 18977914272,
+  "delta": 79822848,
+  "sha256_tensor": "6172b438122396a1d4ce002b378477f8623a193e67b478bd436f771d0d0b2b84"
+}

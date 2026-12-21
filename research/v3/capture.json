@@ -1,0 +1,58 @@
+[
+  {
+    "case": 0,
+    "tokens": 101,
+    "loss": 3.78284742844,
+    "sha256": "8f83a5e408cae4f0d87e1ce15e98860a531f96d60c8696df93c3c2f2365f6216",
+    "peak": 52.9
+  },
+  {
+    "case": 1,
+    "tokens": 81,
+    "loss": 3.82512693013,
+    "sha256": "5c7dc68231e980f59857a9cdd05cf1d0b76ed288c0dc319d20fb9f4c73a01a61",
+    "peak": 41.3
+  },
+  {
+    "case": 2,
+    "tokens": 89,
+    "loss": 3.51591529879,
+    "sha256": "5dc3254b050edf769fdf38d7a9d1fd0f3363418a18626eb3a2605fcb31597583",
+    "peak": 41.3
+  },
+  {
+    "case": 3,
+    "tokens": 103,
+    "loss": 2.89608557539,
+    "sha256": "0303ccf3771003954893f29facb95173a5516d0720f70d9189a96c1e35f2b764",
+    "peak": 43.6
+  },
+  {
+    "case": 4,
+    "tokens": 92,
+    "loss": 3.15411762469,
+    "sha256": "6d7703519e729c0e675272cfcc720b0a86329623ab8a1d72aa2e21747193ad86",
+    "peak": 42.8
+  },
+  {
+    "case": 5,
+    "tokens": 89,
+    "loss": 2.37949058229,
+    "sha256": "7346fd4d87c2bce3932d2b5f9bcbbf3eef9294c710be9eebdeb326ab65e711b6",
+    "peak": 43.6
+  },
+  {
+    "case": 6,
+    "tokens": 109,
+    "loss": 2.86892683164,
+    "sha256": "8de650286ffd368de6576774edf6123ad876f37bb49799ad5b3e944e010344c8",
+    "peak": 47.7
+  },
+  {
+    "case": 7,
+    "tokens": 97,
+    "loss": 3.40611493786,
+    "sha256": "2c3e9b6748dd9a4e07850e9b72ee3fa8b3676c54849c0e258fe4152a4ac5a9ee",
+    "peak": 44.0
+  }
+]
