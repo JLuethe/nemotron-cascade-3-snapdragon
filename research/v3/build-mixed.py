@@ -4,9 +4,16 @@ import json
 import re
 from pathlib import Path
 from layout import layout
-d=Path('results/v3/mixed')
+import sys
+v4=sys.argv[1:]==['--v4']
+probe=sys.argv[1:]==['--probe']
+d=Path('models/v4-private' if v4 else 'results/v3/mixed')
+output=Path('results/v4/module') if v4 else d
+if probe:output=Path('results/v4/probe')
+output.mkdir(exist_ok=True)
+weights=d/('experts.data' if v4 else 'weights.bin')
 index=json.loads((d/'index.json').read_text())
-with (d/'weights.bin').open('rb') as f:
+with weights.open('rb') as f:
     assert hashlib.file_digest(f,'sha256').hexdigest()==index['sha256']
 routes={}
 for i,(name,e,width,offset) in enumerate(index['records']):
@@ -15,8 +22,13 @@ for i,(name,e,width,offset) in enumerate(index['records']):
     slots=routes.setdefault((name,width),[0]*128)
     assert not slots[e]
     slots[e]=i+1
-assert [(r[0],r[1]) for r in index['records']]==sorted(k for k,v in layout()[0].items() if v[0]==22)
-with (d/'routes.h').open('w') as f:
+expected=sorted(k for k,v in layout()[0].items() if v[0]==22)
+if v4:
+    slots=json.loads(Path('research/v4/selection.json').read_text())['slots']
+    expected=[expected[key-1] for key in slots]
+assert expected and [(r[0],r[1]) for r in index['records']]==expected
+assert weights.stat().st_size==len(expected)*3429888
+with (output/'routes.h').open('w') as f:
     print('static const struct {const char *name; int width; int slots[128];} routes[]={',file=f)
     for (name,width),slots in routes.items():
         print('{"%s",%d,{%s}},'%(name,width,','.join(map(str,slots))),file=f)
@@ -56,6 +68,13 @@ def transform(text,i):
             }'''+part[part.index('\n',pos):]
     change('dst, src0, src1, ids, cur_a,','dst, weight, src1, ids, cur_a,')
     text=text[:i]+Path('research/v3/mixed.h').read_text()+part+text[end:]
+    if probe:
+        key='int slot=slots ? slots[cur_a] : 0;'
+        assert text.count(key)==1
+        text=text.replace(key,key+' if(slot && slot!=atoi(getenv("V4_TEST_SLOT")?getenv("V4_TEST_SLOT"):"0"))slot=0;')
+    if v4:
+        text=text.replace('results/v3/mixed/weights.bin',str(weights)).replace('459604992',str(weights.stat().st_size))
+        text=text.replace('if (!getenv("CASCADE_MIXED")) return;', 'GGML_ASSERT(getenv("CASCADE_MIXED"));')
     return text
 
-compile_module(d.resolve(),transform)
+compile_module(output.resolve(),transform)
