@@ -1,0 +1,32 @@
+After the last ferry left, Nan found a suitcase beside the ticket booth. Inside lay a map of the bay drawn entirely from memory.
+SELECT district, AVG(rain_mm) AS mean_rain FROM gauges WHERE valid = 1 GROUP BY district HAVING COUNT(*) >= 12 ORDER BY mean_rain DESC;
+Combien de temps dure la visite ? Prévoyez une heure pour le jardin et vingt minutes pour la serre.
+An instrument samples at 48 kHz. Each block spans 5 ms, so the buffer must hold 240 samples per channel.
+{"order":"birch","currency":"EUR","items":[{"sku":"A4","qty":7}],"paid":false,"notes":null}
+駅から図書館まで歩いて十分です。雨の日にはバスも便利です。
+The patient in this fictional interview describes the headache as intermittent. The interviewer asks about timing, location, and any recent changes in sleep.
+def runs(xs):\n    for a, b in zip(xs, xs[1:]):\n        if b < a:\n            yield a, b
+¿Cómo sabes que la llave es tuya? Tiene una marca azul que hice cuando pintamos la cocina.
+| Sample | Before | After |\n|:---|---:|---:|\n| clay | 9.2 | 8.7 |\n| sand | 4.1 | 3.6 |
+To prove uniqueness, suppose two distinct minimizers exist. Strict convexity places their midpoint strictly below the common minimum, a contradiction.
+Just beneath the ice\ntwo leaves turn slowly toward spring\nwithout touching hands.
+WARN 07:14:02 worker=3 queue=tiles backlog=81\nINFO 07:14:05 worker=3 flushed=64 remaining=17
+تشرق الشمس فوق الجبل ويبدأ الصيادون في تجهيز القوارب قبل الرحلة.
+When the tide drops, exposed rock warms quickly. Compare the temperature beneath a seaweed canopy with that of bare stone at the same elevation.
+fn median_sorted(v: &[i32]) -> Option<i32> { if v.is_empty() { None } else { Some(v[v.len()/2]) } }
+Subject: rehearsal schedule\nHi Jo, could you move the sound check to Friday? The hall is booked until noon on Thursday. Thanks, Lee
+一辆自行车沿河向北行驶。过了第二座桥后，骑车人停下来拍照。
+<catalog><book id="b17" lang="en"><title>Low Water</title><available>true</available></book></catalog>
+A red card is drawn without replacement from three red and five green cards. The chance of another red on the next draw is now two in seven.
+Der Wind legte sich am Abend. Hinter den Häusern konnte man wieder die Glocken aus dem Nachbardorf hören.
+# Repair notes\n1. Mark the seam with chalk.\n2. Fold the edge inward.\n3. Stitch along the existing line and trim loose threads.
+const totals = rows.reduce((m, {key, value}) => { m[key] = (m[key] ?? 0) + value; return m; }, {});
+Q: Why does the mirror fog up?\nA: Moist air cools against the glass and water condenses into tiny droplets that scatter light.
+latitude,longitude,depth_m,flag\n-32.51,118.04,3.0,ok\n-32.52,118.08,,missing
+O relógio da praça está cinco minutos atrasado. Mesmo assim, todas as lojas abrem quando o sino toca.
+The buyer may inspect the goods within ten business days of receipt. Any objection must identify the affected lot and describe the defect in writing.
+For a spring with stiffness k and displacement x, stored energy is kx²/2. Doubling x therefore quadruples the energy.
+회의는 오후 세 시에 시작합니다. 자료를 미리 읽어 주세요.
+diff --git a/count.c b/count.c\n@@ -4 +4 @@\n-for (i=0; i<=n; i++)\n+for (i=0; i<n; i++)
+Mira: I thought you sold the piano.\nBen: I did. That's the neighbor practicing the same piece upstairs.\nMira: Even the same mistakes?
+During the eclipse, the recorded light curve briefly flattened. The team compared nearby reference stars to rule out changes in atmospheric transparency.
